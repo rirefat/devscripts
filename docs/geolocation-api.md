@@ -4,11 +4,11 @@ date: "2024-09-13"
 parent: javascript
 order: 4
 author: "Rafiul Refat"
-category: "Web Development"
+category: "web development"
 tags: ["javascript", "geolocation", "web api", "frontend"]
 ---
 
-# Understanding the Geolocation API in JavaScript
+## Understanding the Geolocation API in JavaScript
 
 The **Geolocation API** allows web applications to access the location of the user's device. This feature enables developers to build applications that rely on geographical information such as maps, weather apps, and location-based services.
 
@@ -76,7 +76,7 @@ function errorCallback(error) {
 ## Practical Example
 Here’s a practical example that displays the user’s latitude and longitude on a webpage:
 
-```code
+```html
 <!DOCTYPE html>
 <html lang="en">
     <head>

@@ -10,16 +10,16 @@ tags: ["css", "frontend", "web development", "tips"]
 
 ## Table of Contents
 1. [Introduction](#introduction)
-2. [1. The `:is()` Pseudo-Class](#is-pseudo-class)
-3. [2. CSS Grid's `minmax()` Function](#css-grid-minmax)
-4. [3. Custom Properties (CSS Variables)](#custom-properties)
-5. [4. The `clamp()` Function for Responsive Sizing](#clamp-function)
-6. [5. Use of `pointer-events` for Control](#pointer-events)
-7. [6. The `object-fit` Property for Images and Videos](#object-fit)
-8. [7. Advanced Selectors: `:nth-child()` and `:nth-of-type()`](#advanced-selectors)
-9. [8. Animations with `@keyframes`](#animations-keyframes)
-10. [9. Using `calc()` for Dynamic Calculations](#calc-function)
-11. [10. Aspect Ratio Box](#aspect-ratio-box)
+2. [1. The `:is()` Pseudo-Class](#1-the-is-pseudo-class)
+3. [2. CSS Grid's `minmax()` Function](#2-css-grids-minmax-function)
+4. [3. Custom Properties (CSS Variables)](#3-custom-properties-css-variables)
+5. [4. The `clamp()` Function for Responsive Sizing](#4-the-clamp-function-for-responsive-sizing)
+6. [5. Use of `pointer-events` for Control](#5-use-of-pointer-events-for-control)
+7. [6. The `object-fit` Property for Images and Videos](#6-the-object-fit-property-for-images-and-videos)
+8. [7. Advanced Selectors: `:nth-child()` and `:nth-of-type()`](#7-advanced-selectors-nth-child-and-nth-of-type)
+9. [8. Animations with `@keyframes`](#8-animations-with-keyframes)
+10. [9. Using `calc()` for Dynamic Calculations](#9-using-calc-for-dynamic-calculations)
+11. [10. Aspect Ratio Box](#10-aspect-ratio-box)
 12. [Conclusion](#conclusion)
 
 
@@ -28,7 +28,7 @@ tags: ["css", "frontend", "web development", "tips"]
 
 CSS is a powerful tool for web developers, offering endless possibilities for styling web pages. While many developers are familiar with basic CSS properties, there are several unique tips and tricks that can help take your styling skills to the next level. In this article, we’ll explore 10 unique CSS tips and tricks that can enhance your development workflow and help you create more dynamic and responsive web designs.
 
-## 1. The `:is()` Pseudo-Class <a name="is-pseudo-class"></a>
+## 1. The `:is()` Pseudo-Class
 
 The `:is()` pseudo-class allows you to group selectors more efficiently, reducing code repetition. It simplifies complex selectors by combining them into one.
 
@@ -129,7 +129,7 @@ li:nth-of-type(3n) {
 > Use Case: Applying styles to specific elements in a list or grid based on their position.
 
 ## 8. Animations with `@keyframes`
-CSS animations with @`keyframes` allow you to create smooth animations directly in CSS without relying on JavaScript.
+CSS animations with `@keyframes` allow you to create smooth animations directly in CSS without relying on JavaScript.
 
 ```css
 @keyframes slide-in {

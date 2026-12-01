@@ -4,7 +4,7 @@ date: '2024-08-12'
 parent: null
 order: 4
 author: Rafiul Refat
-category: Javascript
+category: javascript
 tags: ["technology", "programming", "javascript"]
 ---
 

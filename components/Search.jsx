@@ -1,73 +1,129 @@
-'use client'
+"use client";
+
 import { useDebounce } from "@/hooks/useDebounce";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import SearchResult from "./SearchResult";
-import { useRouter } from "next/navigation";
 import EmptyCard from "./EmptyCard";
 
-export default function Search({ docs }) {
-    const [searchResult, setSearchResult] = useState([]);
-    const [term, setTerm] = useState("");
-    const router = useRouter();
+export default function Search({ docs, isMobile = false }) {
+  const [searchResult, setSearchResult] = useState([]);
+  const [term, setTerm] = useState("");
+  const [settledTerm, setSettledTerm] = useState("");
+  const containerRef = useRef(null);
 
-    const handleChange = (event) => {
-        const value = event.target.value;
-        setTerm(value);
-        doSearch(value);
+  const doSearch = useDebounce((query) => {
+    const normalized = query.trim().toLowerCase();
+    if (!normalized) {
+      setSearchResult([]);
+      setSettledTerm("");
+      return;
     }
 
-    const doSearch = useDebounce((term) => {
-        const found = docs.filter((doc) => {
-            return doc.title.toLowerCase().includes(term.toLowerCase());
-        })
-        setSearchResult(found);
-        console.log(found);
-    }, 500);
+    const found = docs.filter((doc) => {
+      const titleMatch = doc.title?.toLowerCase().includes(normalized);
+      const categoryMatch = doc.category?.toLowerCase().includes(normalized);
+      const tagMatch =
+        Array.isArray(doc.tags) &&
+        doc.tags.some((tag) => tag.toLowerCase().includes(normalized));
+      return titleMatch || categoryMatch || tagMatch;
+    });
 
-    const closeSearchResult = (event) => {
-        event.preventDefault();
-        setTerm("");
-        router.push(event.target.href)
+    setSearchResult(found);
+    setSettledTerm(query.trim());
+  }, 300);
+
+  const handleChange = (event) => {
+    const value = event.target.value;
+    setTerm(value);
+    if (!value.trim()) {
+      setSearchResult([]);
+      setSettledTerm("");
+      return;
     }
+    doSearch(value);
+  };
 
-    return (
-        <div className="relative hidden lg:block lg:max-w-md lg:flex-auto">
-            <button type="button"
-                className="focus:[&amp;:not(:focus-visible)]:outline-none hidden h-8 w-full items-center gap-2 rounded-full bg-white pl-2 pr-3 text-sm text-zinc-500 ring-1 ring-zinc-900/10 transition hover:ring-zinc-900/20 dark:bg-white/5 dark:text-zinc-400 dark:ring-inset dark:ring-white/10 dark:hover:ring-white/20 lg:flex">
-                <Image
-                    src="/search.svg"
-                    alt="Search"
-                    className="h-5 w-5"
-                    width={50}
-                    height={50}
-                />
-                <input
-                    type="text"
-                    placeholder="Search..."
-                    className="flex-1 focus:border-none focus:outline-none"
-                    value={term}
-                    onChange={handleChange}
-                />
-                <kbd className="ml-auto w-auto text-2xs text-zinc-400 dark:text-zinc-500">
-                    {term && term.trim().length > 0 && (
-                        <kbd
-                            onClick={() => setTerm("")}
-                            className="font-sans">Clear Search
-                        </kbd>
-                    )}
-                </kbd>
-            </button>
+  const clearSearch = () => {
+    setTerm("");
+    setSettledTerm("");
+    setSearchResult([]);
+  };
 
-            {/* Search Result card */}
-            {term && term.trim().length > 0 && (
-                searchResult.length > 0 ?
-                    <SearchResult
-                        results={searchResult}
-                        term={term}
-                        closeSearchResult={closeSearchResult}
-                    /> : <EmptyCard />
-            )}
-        </div>
-    );
+  useEffect(() => {
+    const handlePointerDown = (event) => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target)
+      ) {
+        setSettledTerm("");
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setSettledTerm("");
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  const showDropdown = term.trim().length > 0 && settledTerm.length > 0;
+
+  return (
+    <div
+      ref={containerRef}
+      role="search"
+      className={
+        isMobile
+          ? "relative w-full max-w-md flex-1"
+          : "relative hidden lg:block lg:max-w-md lg:flex-auto"
+      }
+    >
+      <div className="flex h-8 w-full items-center gap-2 rounded-full bg-white pl-2.5 pr-3 text-sm text-zinc-500 ring-1 ring-zinc-900/10 transition focus-within:ring-2 focus-within:ring-emerald-500/60 hover:ring-zinc-900/20 dark:bg-white/5 dark:text-zinc-300 dark:ring-inset dark:ring-white/10 dark:hover:ring-white/20">
+        <Image
+          src="/search.svg"
+          alt=""
+          aria-hidden="true"
+          className="h-4 w-4 shrink-0 dark:invert"
+          width={20}
+          height={20}
+        />
+        <input
+          type="text"
+          aria-label="Search documentation"
+          placeholder="Search..."
+          className="w-full min-w-0 flex-1 bg-transparent text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:text-zinc-100 dark:placeholder:text-zinc-500"
+          value={term}
+          onChange={handleChange}
+        />
+        {term.trim().length > 0 && (
+          <button
+            type="button"
+            onClick={clearSearch}
+            className="ml-auto shrink-0 rounded px-1.5 py-0.5 text-2xs font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+          >
+            {isMobile ? "Clear" : "Clear Search"}
+          </button>
+        )}
+      </div>
+
+      {showDropdown &&
+        (searchResult.length > 0 ? (
+          <SearchResult
+            results={searchResult}
+            term={settledTerm}
+            closeSearchResult={clearSearch}
+          />
+        ) : (
+          <EmptyCard />
+        ))}
+    </div>
+  );
 }

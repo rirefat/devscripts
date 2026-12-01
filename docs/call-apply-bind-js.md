@@ -5,7 +5,7 @@ parent: 'javascript'
 order: 3
 author: Rafiul Refat
 category: web development
-tags: ["JavaScript", "Function Methods", "this Context", "web development"]
+tags: ["javascript", "function methods", "this context", "web development"]
 ---
 
 ## Understanding call, apply, and bind in JavaScript

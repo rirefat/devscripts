@@ -25,12 +25,12 @@ tags: ["web development", "design resources", "free resources" ]
 03. [Undraw](https://undraw.co/)
 04. [Draw Kit](https://drawkit.com/)
 05. [ManyPixels](https://www.manypixels.co/)
-05. [Humaaans](https://www.humaaans.com/)
-06. [Free illustration](https://www.freellustrations.com/)
-07. [Blush](https://blush.design/)
-08. [IRA Design](https://iradesign.io/)
-09. [Open Doodles](https://www.opendoodles.com/)
-10. [Flow Lava](https://flowlava.club/)
+06. [Humaaans](https://www.humaaans.com/)
+07. [Free illustration](https://www.freellustrations.com/)
+08. [Blush](https://blush.design/)
+09. [IRA Design](https://iradesign.io/)
+10. [Open Doodles](https://www.opendoodles.com/)
+11. [Flow Lava](https://flowlava.club/)
 
 ### Free images
 
@@ -79,21 +79,21 @@ tags: ["web development", "design resources", "free resources" ]
 2. [Favicon Generator org](https://www.favicon-generator.org/)
 3. [Favicon Io](https://favicon.io/)
 
-### Deployement
+### Deployment
 
 1. [GitHub](https://pages.github.com)
 2. [Netlify](https://www.netlify.com/)
 3. [Vercel](https://vercel.com/)
 4. [Surge](https://surge.sh/)
-5. [Heroku(For Server](https://www.heroku.com)
+5. [Heroku (For Server)](https://www.heroku.com)
 
 #### Free API
 
 1. [The MealDB](https://www.themealdb.com/api.php)
-3. [The Sports DB](https://www.thesportsdb.com/)
-4. [Weather API](https://www.weatherapi.com/)
-5. [OMDb Api](https://www.omdbapi.com/)
-6. [The AudioDb](https://www.theaudiodb.com/)
+2. [The Sports DB](https://www.thesportsdb.com/)
+3. [Weather API](https://www.weatherapi.com/)
+4. [OMDb API](https://www.omdbapi.com/)
+5. [The AudioDB](https://www.theaudiodb.com/)
 
 #### Design Tools
 

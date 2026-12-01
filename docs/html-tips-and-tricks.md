@@ -10,7 +10,7 @@ tags: ["html", "web design", "tips and tricks"]
 
 ## Introduction to HTML Tips and Tricks
 
-HTML (HyperText Markup Language) is the foundation of web development, and mastering it can greatly improve your ### website's structure, accessibility, and performance. Here are 20 tips and tricks to help you get the most out of HTML.
+HTML (HyperText Markup Language) is the foundation of web development, and mastering it can greatly improve your website's structure, accessibility, and performance. Here are 20 tips and tricks to help you get the most out of HTML.
 
 ### 1. Use Semantic HTML
 Semantic elements such as `<header>`, `<footer>`, `<article>`, and `<section>` improve accessibility and SEO by giving your content meaning.
@@ -151,7 +151,7 @@ Use the viewport meta tag to ensure your website is optimized for mobile devices
 ```
 
 ### 19. Use the `<abbr>` Element for Abbreviations
-The <abbr> element defines abbreviations and acronyms, providing additional information through the title attribute.
+The `<abbr>` element defines abbreviations and acronyms, providing additional information through the `title` attribute.
 
 ```html
 <p>The standard markup language is <abbr title="HyperText Markup Language">HTML</abbr>.</p>

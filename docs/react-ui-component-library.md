@@ -8,7 +8,7 @@ category: web development
 tags: ["react", "ui components", "web development", "frontend"]
 ---
 
-# Top 10 Popular React UI Component Libraries
+## Top 10 Popular React UI Component Libraries
 
 ## Table of Contents
   - [Introduction](#introduction)

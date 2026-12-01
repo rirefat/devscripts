@@ -28,7 +28,7 @@ Here are some practical examples of how debounce can be used in JavaScript to op
 
 In this example, we use debounce to control the execution of a search function that triggers when the user types in an input field. Without debounce, the search function would be called on every keystroke, which can lead to performance issues, especially with large datasets or API requests.
 
-```
+```javascript
 function debounce(func, delay) {
     let timeoutId;
     return function(...args) {
@@ -113,7 +113,7 @@ Debounce is a powerful technique in JavaScript for optimizing event handling, pa
 
 #### References
 
--   [Mozilla Developer Network (MDN) - Debounce](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/debounce)
+-   [Mozilla Developer Network (MDN) - Debounce](https://developer.mozilla.org/en-US/docs/Glossary/Debounce)
 -   Lodash Documentation
 -   JavaScript.info - Debounce and Throttle
 

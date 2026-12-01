@@ -3,79 +3,83 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  color-scheme: light dark;
+  --scrollbar-thumb: #64748b;
+  --scrollbar-track: #f1f5f9;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --scrollbar-thumb: #64748b;
+  --scrollbar-track: #0f172a;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+  --scrollbar-thumb: #64748b;
+  --scrollbar-track: #f1f5f9;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --scrollbar-thumb: #64748b;
+    --scrollbar-track: #0f172a;
   }
 }
 
-/* styles.css */
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
 
-/* Style the entire code block */
-pre code {
-  background-color: #454545 !important;
-  border-radius: 5px;
-  padding: 2rem !important;
-  font-family: 'Courier New', Courier, monospace;
+@supports not (scrollbar-color: auto) {
+  html {
+    scrollbar-width: auto;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+}
+
+/* Offset anchor jumps below the fixed header */
+.prose :is(h2, h3, h4, h5, h6) {
+  scroll-margin-top: 5rem;
+}
+
+/* Code blocks */
+.prose pre {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+  border-radius: 0.5rem;
+  background-color: #1e293b;
+  padding: 1.25rem 1.5rem;
+  box-shadow:
+    0 4px 6px -1px rgb(0 0 0 / 0.15),
+    0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.prose pre code {
   display: block;
-  overflow: scroll;
-  color: #f6f6f6 !important;
-  line-height: 1.5;
-  font-size: 0.9rem !important;
-  box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px !important;
-}
-
-pre code::-webkit-scrollbar{
-  display: none;
-}
-/* Target specific lines for coloring */
-pre code::before {
-  content: "Code :";
-  white-space: pre;
-  display: block;
-}
-
-/* Style the first command (npx create-react-app my-app) */
-pre code::first-line {
-  color: #c0ffea;
-  /* Color for commands */
-}
-
-/* Style the second command (cd my-app) */
-pre code::nth-line(2) {
-  color: #c0ffea;
-  /* Color for directory or file names */
-}
-
-/* Style the third command (npm start) */
-pre code::nth-line(3) {
-  color: #c0ffea;
-  /* Color for commands */
-}
-
-::-webkit-scrollbar {
-  width: 5px;
-}
-
-/* Track */
-::-webkit-scrollbar-track {
-  background: #f1f1f1; 
-}
- 
-/* Handle */
-::-webkit-scrollbar-thumb {
-  background: #88888879;   
-  border-radius: 25px;
-}
-
-/* Handle on hover */
-::-webkit-scrollbar-thumb:hover {
-  background: #555; 
+  padding: 0;
+  background-color: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  color: #e2e8f0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  font-size: 0.875rem;
+  line-height: 1.65;
 }

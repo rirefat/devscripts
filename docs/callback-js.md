@@ -5,10 +5,10 @@ parent: javascript
 order: 1
 author: Rafiul Refat
 category: web development
-tags: ["Callbacks", "JavaScript", "Asynchronous Programming", "Synchronous Programming" ]
+tags: ["callbacks", "javascript", "asynchronous programming", "synchronous programming"]
 ---
 
-# Understanding Sync and Async Callbacks in JavaScript
+## Understanding Sync and Async Callbacks in JavaScript
 
 ## Introduction
 

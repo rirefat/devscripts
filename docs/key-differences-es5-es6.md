@@ -2,14 +2,14 @@
 title: 'Key Differences Between ES5 and ES6'
 date: '2024-10-16'
 parent: javascript
-order: 6
+order: 5
 author: Rafiul Refat
 category: web development
-tags: ["ES5", "ES6", "JavaScript", "Web Development"]
+tags: ["es5", "es6", "javascript", "web development"]
 ---
 
 
-# Basic and Major Differences of ES5 and ES6  
+## Basic and Major Differences of ES5 and ES6
 
 ## Introduction
 
@@ -119,7 +119,7 @@ var greeting = "Hello " + name + ", welcome!";
 const name = "John";
 const greeting = `Hello ${name}, welcome!`;
 ```
-***Key difference:*** ES6 allows multi-line strings and string interpolation using backticks (`), making string manipulation more readable.
+***Key difference:*** ES6 allows multi-line strings and string interpolation using backticks (`` ` ``), making string manipulation more readable.
 
 ### Destructuring:
 Destructuring in ES6 allows you to extract values from *arrays* and *objects* into distinct variables in a much cleaner way.
