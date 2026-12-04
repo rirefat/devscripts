@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FiArrowRight, FiClock } from "react-icons/fi";
-import { getAllDocs, getNavTree } from "@/lib/content/repository";
+import { getAllDocs, getNavSections } from "@/lib/content/repository";
 import { getTaxonomySummaries } from "@/lib/content/taxonomy";
 import Tag from "@/components/docs/Tag";
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function DocsIndexPage() {
-  const navTree = getNavTree();
+  const navSections = getNavSections();
   const allDocs = getAllDocs();
   const docsById = new Map(allDocs.map((doc) => [doc.id, doc]));
   const categories = getTaxonomySummaries(allDocs, "category");
@@ -29,8 +29,12 @@ export default function DocsIndexPage() {
           All Documentation
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">
-          Explore {allDocs.length} curated developer guides organized by topic,
-          category, and tag. Press <kbd className="rounded bg-zinc-100 px-1.5 py-0.5 text-2xs font-medium dark:bg-zinc-800">⌘K</kbd> anytime to search.
+          Explore {allDocs.length} curated developer guides organized by
+          section, category, and tag. Press{" "}
+          <kbd className="rounded bg-zinc-100 px-1.5 py-0.5 text-2xs font-medium dark:bg-zinc-800">
+            ⌘K
+          </kbd>{" "}
+          anytime to search.
         </p>
       </header>
 
@@ -57,85 +61,92 @@ export default function DocsIndexPage() {
         </section>
       )}
 
-      {/* Topics & Guides */}
-      <section className="space-y-6">
-        <h2 className="text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-          Topics & Guides
-        </h2>
+      {/* Categorized Sections */}
+      <div className="space-y-10">
+        {navSections.map((section) => (
+          <section key={section.title} className="space-y-4">
+            <h2 className="border-b border-zinc-900/10 pb-2 text-sm font-semibold uppercase tracking-wider text-zinc-700 dark:border-white/10 dark:text-zinc-300">
+              {section.title}
+            </h2>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {navTree.map((topic) => {
-            const summary = docsById.get(topic.id);
-            return (
-              <div
-                key={topic.id}
-                className="flex flex-col justify-between rounded-2xl border border-zinc-900/10 bg-white/80 p-6 shadow-sm dark:border-white/10 dark:bg-lighterDark/60"
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-lg font-bold text-zinc-900 dark:text-white">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {section.items.map((topic) => {
+                const summary = docsById.get(topic.id);
+                return (
+                  <div
+                    key={topic.id}
+                    className="flex flex-col justify-between rounded-2xl border border-zinc-900/10 bg-white/80 p-6 shadow-sm dark:border-white/10 dark:bg-lighterDark/60"
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-3">
+                        <h3 className="text-lg font-bold text-zinc-900 dark:text-white">
+                          <Link
+                            href={topic.href}
+                            className="transition hover:text-emerald-600 dark:hover:text-emerald-400"
+                          >
+                            {topic.title}
+                          </Link>
+                        </h3>
+                        {summary && (
+                          <span className="inline-flex shrink-0 items-center gap-1 text-2xs text-zinc-500 dark:text-zinc-400">
+                            <FiClock className="h-3 w-3" aria-hidden="true" />
+                            {summary.readingTimeMinutes} min
+                          </span>
+                        )}
+                      </div>
+
+                      {summary?.excerpt && (
+                        <p className="mt-2 line-clamp-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+                          {summary.excerpt}
+                        </p>
+                      )}
+
+                      {topic.children.length > 0 && (
+                        <ul className="mt-4 space-y-2 border-t border-zinc-900/5 pt-4 dark:border-white/5">
+                          {topic.children.map((child) => {
+                            const childSummary = docsById.get(child.id);
+                            return (
+                              <li
+                                key={child.id}
+                                className="flex items-center justify-between gap-3 text-sm"
+                              >
+                                <Link
+                                  href={child.href}
+                                  className="min-w-0 truncate text-zinc-700 transition hover:text-emerald-600 dark:text-zinc-300 dark:hover:text-emerald-400"
+                                >
+                                  • {child.title}
+                                </Link>
+                                {childSummary && (
+                                  <span className="shrink-0 text-2xs text-zinc-400 dark:text-zinc-500">
+                                    {childSummary.readingTimeMinutes} min
+                                  </span>
+                                )}
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      )}
+                    </div>
+
+                    <div className="mt-5 pt-2">
                       <Link
                         href={topic.href}
-                        className="transition hover:text-emerald-600 dark:hover:text-emerald-400"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 hover:text-emerald-500 dark:text-emerald-400"
                       >
-                        {topic.title}
+                        <span>Read {topic.title}</span>
+                        <FiArrowRight
+                          className="h-3.5 w-3.5"
+                          aria-hidden="true"
+                        />
                       </Link>
-                    </h3>
-                    {summary && (
-                      <span className="inline-flex shrink-0 items-center gap-1 text-2xs text-zinc-500 dark:text-zinc-400">
-                        <FiClock className="h-3 w-3" aria-hidden="true" />
-                        {summary.readingTimeMinutes} min
-                      </span>
-                    )}
+                    </div>
                   </div>
-
-                  {summary?.excerpt && (
-                    <p className="mt-2 line-clamp-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
-                      {summary.excerpt}
-                    </p>
-                  )}
-
-                  {topic.children.length > 0 && (
-                    <ul className="mt-4 space-y-2 border-t border-zinc-900/5 pt-4 dark:border-white/5">
-                      {topic.children.map((child) => {
-                        const childSummary = docsById.get(child.id);
-                        return (
-                          <li
-                            key={child.id}
-                            className="flex items-center justify-between gap-3 text-sm"
-                          >
-                            <Link
-                              href={child.href}
-                              className="truncate text-zinc-700 transition hover:text-emerald-600 dark:text-zinc-300 dark:hover:text-emerald-400"
-                            >
-                              • {child.title}
-                            </Link>
-                            {childSummary && (
-                              <span className="shrink-0 text-2xs text-zinc-400 dark:text-zinc-500">
-                                {childSummary.readingTimeMinutes} min
-                              </span>
-                            )}
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  )}
-                </div>
-
-                <div className="mt-5 pt-2">
-                  <Link
-                    href={topic.href}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 hover:text-emerald-500 dark:text-emerald-400"
-                  >
-                    <span>Read {topic.title}</span>
-                    <FiArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+                );
+              })}
+            </div>
+          </section>
+        ))}
+      </div>
 
       {/* Popular Tags */}
       {tags.length > 0 && (

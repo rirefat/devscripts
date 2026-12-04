@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { Toaster } from "sonner";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
-import { getNavTree, getSearchIndex } from "@/lib/content/repository";
+import { getNavSections, getSearchIndex } from "@/lib/content/repository";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Guides from "@/components/docs/Guides";
@@ -25,7 +25,9 @@ export const metadata: Metadata = {
     title: `${siteConfig.name} — ${siteConfig.tagline}`,
     description: siteConfig.description,
     url: siteConfig.url,
-    images: [{ url: "/banner.png", width: 1600, height: 1280, alt: siteConfig.name }],
+    images: [
+      { url: "/banner.png", width: 1600, height: 1280, alt: siteConfig.name },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -42,7 +44,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const navTree = getNavTree();
+  const navSections = getNavSections();
   const searchIndex = getSearchIndex();
 
   return (
@@ -54,11 +56,11 @@ export default function RootLayout({
       <body
         className={`${inter.className} min-h-screen bg-white text-zinc-900 antialiased dark:bg-dark dark:text-zinc-100`}
       >
-        <div className="h-full lg:ml-72 xl:ml-80">
-          <Suspense fallback={<Loading />}>
-            <Header navTree={navTree} searchIndex={searchIndex} />
+        <Suspense fallback={<Loading />}>
+          <Header navSections={navSections} searchIndex={searchIndex} />
 
-            <div className="relative px-4 pt-14 sm:px-6 lg:px-8">
+          <div className="pt-14 lg:pl-72 xl:pl-80">
+            <div className="relative px-4 sm:px-6 lg:px-8">
               <main className="flex-auto py-10 lg:py-12">
                 {/* Ambient Green Top Overlay */}
                 <div
@@ -77,8 +79,8 @@ export default function RootLayout({
 
               <Footer />
             </div>
-          </Suspense>
-        </div>
+          </div>
+        </Suspense>
         <Toaster />
       </body>
     </html>

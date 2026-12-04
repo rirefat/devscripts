@@ -155,14 +155,14 @@ export default function CommandSearch({
         aria-label="Search documentation"
         className={
           compact
-            ? "flex h-8 w-full flex-1 items-center gap-2 rounded-full bg-white px-3 text-sm text-zinc-500 ring-1 ring-zinc-900/10 transition hover:ring-zinc-900/20 dark:bg-white/5 dark:text-zinc-400 dark:ring-inset dark:ring-white/10 dark:hover:ring-white/20"
-            : "hidden h-9 w-full max-w-md items-center gap-2 rounded-full bg-white px-3.5 text-sm text-zinc-500 ring-1 ring-zinc-900/10 transition hover:ring-zinc-900/20 dark:bg-white/5 dark:text-zinc-400 dark:ring-inset dark:ring-white/10 dark:hover:ring-white/20 lg:flex"
+            ? "flex h-8 min-w-0 flex-1 items-center gap-2 rounded-full bg-white px-3 text-sm text-zinc-500 ring-1 ring-zinc-900/10 transition hover:ring-zinc-900/20 dark:bg-white/5 dark:text-zinc-400 dark:ring-inset dark:ring-white/10 dark:hover:ring-white/20"
+            : "hidden h-9 w-44 items-center gap-2 rounded-full bg-white px-3 text-sm text-zinc-500 ring-1 ring-zinc-900/10 transition hover:ring-zinc-900/20 dark:bg-white/5 dark:text-zinc-400 dark:ring-inset dark:ring-white/10 dark:hover:ring-white/20 lg:flex xl:w-60"
         }
       >
         <FiSearch className="h-4 w-4 shrink-0" aria-hidden="true" />
-        <span className="truncate">Search documentation...</span>
+        <span className="truncate">Search docs...</span>
         {!compact && (
-          <kbd className="ml-auto hidden rounded bg-zinc-100 px-1.5 py-0.5 font-sans text-2xs font-medium text-zinc-500 ring-1 ring-zinc-900/10 dark:bg-zinc-800 dark:text-zinc-400 dark:ring-white/10 sm:inline-block">
+          <kbd className="ml-auto hidden shrink-0 rounded bg-zinc-100 px-1.5 py-0.5 font-sans text-2xs font-medium text-zinc-500 ring-1 ring-zinc-900/10 dark:bg-zinc-800 dark:text-zinc-400 dark:ring-white/10 sm:inline-block">
             ⌘K
           </kbd>
         )}

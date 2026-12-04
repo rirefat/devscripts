@@ -4,8 +4,9 @@ date: '2024-08-12'
 parent: null
 order: 4
 author: Rafiul Refat
-category: javascript
-tags: ["technology", "programming", "javascript"]
+category: 'frontend'
+section: 'Frontend'
+tags: ["technology", "programming", "javascript", "frontend"]
 ---
 
 ## JavaScript: The Language That Powers the Web

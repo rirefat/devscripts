@@ -4,7 +4,8 @@ import type { DocFrontmatter } from "@/types/docs";
 export const VALID_DOC_ID_REGEX = /^[a-zA-Z0-9_-]+$/;
 
 const nullableStringSchema = z
-  .union([z.string(), z.null(), z.undefined()])
+  .union([z.string(), z.null()])
+  .optional()
   .transform((val) => {
     if (typeof val !== "string") return null;
     const trimmed = val.trim();
@@ -12,7 +13,8 @@ const nullableStringSchema = z
   });
 
 const dateSchema = z
-  .union([z.string(), z.date(), z.null(), z.undefined()])
+  .union([z.string(), z.date(), z.null()])
+  .optional()
   .transform((val) => {
     if (!val) return null;
     if (val instanceof Date) {
@@ -27,7 +29,8 @@ export const docFrontmatterSchema = z.object({
   date: dateSchema,
   parent: nullableStringSchema,
   order: z
-    .union([z.number(), z.string(), z.null(), z.undefined()])
+    .union([z.number(), z.string(), z.null()])
+    .optional()
     .transform((val) => {
       if (typeof val === "number" && Number.isFinite(val)) return val;
       if (typeof val === "string" && val.trim() !== "") {
@@ -38,8 +41,10 @@ export const docFrontmatterSchema = z.object({
     }),
   author: nullableStringSchema,
   category: nullableStringSchema,
+  section: nullableStringSchema,
   tags: z
-    .union([z.array(z.string()), z.null(), z.undefined()])
+    .union([z.array(z.string()), z.null()])
+    .optional()
     .transform((val) => {
       if (!Array.isArray(val)) return [];
       const seen = new Set<string>();

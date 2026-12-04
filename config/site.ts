@@ -4,6 +4,20 @@ export interface FeaturedGuide {
   href: string;
 }
 
+export interface MainNavItem {
+  label: string;
+  href: string;
+  matchPrefix?: string;
+}
+
+export const SIDEBAR_SECTION_ORDER = [
+  "Getting Started",
+  "Frontend",
+  "Backend",
+  "Tools & Resources",
+  "Community",
+] as const;
+
 export const siteConfig = {
   name: "DevScripts",
   tagline: "The Developer’s Notebook",
@@ -19,6 +33,30 @@ export const siteConfig = {
     name: "Rafiul Refat",
     url: "https://github.com/rirefat",
   },
+  mainNav: [
+    { label: "Home", href: "/" },
+    { label: "Docs", href: "/docs", matchPrefix: "/docs" },
+    {
+      label: "Frontend",
+      href: "/categories/frontend",
+      matchPrefix: "/categories/frontend",
+    },
+    {
+      label: "Backend",
+      href: "/categories/backend",
+      matchPrefix: "/categories/backend",
+    },
+    {
+      label: "Resources",
+      href: "/docs/frontend-resources",
+      matchPrefix: "/docs/frontend-resources",
+    },
+    {
+      label: "Contribute",
+      href: "/docs/contribution-guidelines",
+      matchPrefix: "/docs/contribution-guidelines",
+    },
+  ] satisfies MainNavItem[],
   featuredGuides: [
     {
       title: "Introduction",

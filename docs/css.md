@@ -4,8 +4,9 @@ date: null
 parent: null
 order: 2
 author: null
-category: null
-tags: []
+category: 'frontend'
+section: 'Frontend'
+tags: ["css", "frontend"]
 ---
 
 ## Introduction to CSS (Cascading Style Sheets)

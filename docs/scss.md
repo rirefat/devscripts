@@ -4,8 +4,9 @@ date: null
 parent: null
 order: 3
 author: null
-category: null
-tags: []
+category: 'frontend'
+section: 'Frontend'
+tags: ["scss", "css", "frontend"]
 ---
 
 ## Introduction to SCSS (Sassy CSS)

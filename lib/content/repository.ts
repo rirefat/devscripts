@@ -2,12 +2,14 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import { cache } from "react";
+import { SIDEBAR_SECTION_ORDER } from "@/config/site";
 import type {
   DocDetail,
   DocPaginationLink,
   DocPaginationLinks,
   DocSummary,
   NavItem,
+  NavSection,
   SearchDocument,
 } from "@/types/docs";
 import { parseDocFrontmatter, VALID_DOC_ID_REGEX } from "./schema";
@@ -55,6 +57,35 @@ export function buildDocumentHref(id: string, parent: string | null): string {
   return parent ? `/docs/${parent}/${id}` : `/docs/${id}`;
 }
 
+export function resolveSectionName(
+  section: string | null,
+  category: string | null
+): string {
+  if (section) return section;
+
+  const normalizedCategory = (category ?? "").trim().toLowerCase();
+  if (!normalizedCategory) return "General";
+
+  if (
+    normalizedCategory === "frontend" ||
+    normalizedCategory === "javascript" ||
+    normalizedCategory === "web development"
+  ) {
+    return "Frontend";
+  }
+  if (normalizedCategory === "backend") {
+    return "Backend";
+  }
+  if (
+    normalizedCategory.includes("tool") ||
+    normalizedCategory.includes("resource")
+  ) {
+    return "Tools & Resources";
+  }
+
+  return category!.replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
 function loadContentIndexUncached(): ContentIndex {
   const relativeFiles = walkMarkdownFiles(DOCS_DIRECTORY);
   const records: IndexedDocRecord[] = [];
@@ -85,6 +116,10 @@ function loadContentIndexUncached(): ContentIndex {
       id,
       href: buildDocumentHref(id, frontmatter.parent),
       relativePath: normalizedRel,
+      resolvedSection: resolveSectionName(
+        frontmatter.section,
+        frontmatter.category
+      ),
       ...frontmatter,
       ...metrics,
     };
@@ -159,6 +194,7 @@ export const getNavTree = cache((): NavItem[] => {
         href: doc.href,
         order: doc.order,
         parent: doc.parent,
+        section: doc.resolvedSection,
         author: doc.author,
         category: doc.category,
         tags: doc.tags,
@@ -180,6 +216,7 @@ export const getNavTree = cache((): NavItem[] => {
       href: doc.href,
       order: doc.order,
       parent: null,
+      section: doc.resolvedSection,
       author: doc.author,
       category: doc.category,
       tags: doc.tags,
@@ -190,24 +227,55 @@ export const getNavTree = cache((): NavItem[] => {
   return roots;
 });
 
+export const getNavSections = cache((): NavSection[] => {
+  const roots = getNavTree();
+  const grouped = new Map<string, NavItem[]>();
+
+  for (const item of roots) {
+    const list = grouped.get(item.section) ?? [];
+    list.push(item);
+    grouped.set(item.section, list);
+  }
+
+  const orderedRank = new Map<string, number>(
+    SIDEBAR_SECTION_ORDER.map((name, idx) => [name.toLowerCase(), idx])
+  );
+
+  return Array.from(grouped.entries())
+    .map(([title, items]) => ({
+      title,
+      items: items.sort(
+        (a, b) => a.order - b.order || a.title.localeCompare(b.title)
+      ),
+    }))
+    .sort((a, b) => {
+      const rankA = orderedRank.get(a.title.toLowerCase()) ?? Number.MAX_SAFE_INTEGER;
+      const rankB = orderedRank.get(b.title.toLowerCase()) ?? Number.MAX_SAFE_INTEGER;
+      if (rankA !== rankB) return rankA - rankB;
+      return a.title.localeCompare(b.title);
+    });
+});
+
 export const getOrderedDocList = cache((): DocPaginationLink[] => {
-  const tree = getNavTree();
+  const sections = getNavSections();
   const ordered: DocPaginationLink[] = [];
 
-  for (const root of tree) {
-    ordered.push({
-      id: root.id,
-      title: root.title,
-      href: root.href,
-      parentTitle: null,
-    });
-    for (const child of root.children) {
+  for (const section of sections) {
+    for (const root of section.items) {
       ordered.push({
-        id: child.id,
-        title: child.title,
-        href: child.href,
-        parentTitle: root.title,
+        id: root.id,
+        title: root.title,
+        href: root.href,
+        parentTitle: null,
       });
+      for (const child of root.children) {
+        ordered.push({
+          id: child.id,
+          title: child.title,
+          href: child.href,
+          parentTitle: root.title,
+        });
+      }
     }
   }
 

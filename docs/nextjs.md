@@ -4,8 +4,9 @@ date: null
 parent: null
 order: 6
 author: null
-category: null
-tags: []
+category: 'frontend'
+section: 'Frontend'
+tags: ["nextjs", "react", "frontend"]
 ---
 
 ## Overview

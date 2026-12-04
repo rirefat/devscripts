@@ -5,6 +5,7 @@ export interface DocFrontmatter {
   order: number;
   author: string | null;
   category: string | null;
+  section: string | null;
   tags: string[];
 }
 
@@ -18,6 +19,7 @@ export interface DocSummary extends DocFrontmatter {
   id: string;
   href: string;
   relativePath: string;
+  resolvedSection: string;
   excerpt: string;
   readingTimeMinutes: number;
   wordCount: number;
@@ -34,10 +36,16 @@ export interface NavItem {
   href: string;
   order: number;
   parent: string | null;
+  section: string;
   author: string | null;
   category: string | null;
   tags: string[];
   children: NavItem[];
+}
+
+export interface NavSection {
+  title: string;
+  items: NavItem[];
 }
 
 export interface DocPaginationLink {
