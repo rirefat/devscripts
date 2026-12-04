@@ -1,0 +1,181 @@
+import Image from "next/image";
+import Link from "next/link";
+import { FiArrowRight, FiBookOpen, FiLayers, FiTag } from "react-icons/fi";
+import { siteConfig } from "@/config/site";
+import { getDocStats, getNavTree } from "@/lib/content/repository";
+
+export default function HomePage() {
+  const navTree = getNavTree();
+  const stats = getDocStats();
+  const featuredTopics = navTree.filter(
+    (item) => item.id !== "introduction" && item.id !== "contribution-guidelines"
+  );
+
+  return (
+    <div className="mx-auto max-w-6xl space-y-16 px-2 sm:px-4 lg:px-8">
+      {/* Hero Section */}
+      <section className="grid grid-cols-1 items-center gap-12 lg:grid-cols-5 lg:gap-10">
+        <div className="flex flex-col justify-center lg:col-span-2">
+          <span className="inline-flex w-fit items-center rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/20">
+            {siteConfig.tagline}
+          </span>
+
+          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl">
+            {siteConfig.name}
+          </h1>
+
+          <p className="mt-5 text-base leading-7 text-slate-700 dark:text-zinc-300 lg:text-lg lg:leading-8">
+            {siteConfig.description}
+          </p>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/docs/introduction"
+              className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-700 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
+            >
+              <span>Get Started</span>
+              <FiArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/docs"
+              className="inline-flex items-center gap-2 rounded-lg border border-zinc-900/15 bg-white/70 px-5 py-3 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-100 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
+            >
+              <span>Browse All Docs</span>
+            </Link>
+          </div>
+        </div>
+
+        <div className="relative flex justify-center lg:col-span-3 lg:justify-end">
+          <Image
+            src="/banner.png"
+            alt={`${siteConfig.name} developer documentation preview`}
+            width={1600}
+            height={1280}
+            priority
+            className="aspect-[853/682] w-full max-w-[630px] rounded-2xl bg-slate-200 shadow-xl shadow-black/5 ring-1 ring-slate-900/5 dark:bg-slate-800 dark:ring-white/10"
+          />
+        </div>
+      </section>
+
+      {/* Metrics Bar */}
+      <section
+        aria-label="Documentation overview"
+        className="grid grid-cols-1 gap-4 sm:grid-cols-3"
+      >
+        <div className="flex items-center gap-4 rounded-2xl border border-zinc-900/10 bg-white/70 p-5 dark:border-white/10 dark:bg-lighterDark/60">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <FiBookOpen className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <div>
+            <p className="text-2xl font-bold text-zinc-900 dark:text-white">
+              {stats.totalDocs}
+            </p>
+            <p className="text-xs text-zinc-600 dark:text-zinc-400">
+              Published Guides & Notes
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-4 rounded-2xl border border-zinc-900/10 bg-white/70 p-5 dark:border-white/10 dark:bg-lighterDark/60">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <FiLayers className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <div>
+            <p className="text-2xl font-bold text-zinc-900 dark:text-white">
+              {stats.totalTopics}
+            </p>
+            <p className="text-xs text-zinc-600 dark:text-zinc-400">
+              Core Learning Tracks
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-4 rounded-2xl border border-zinc-900/10 bg-white/70 p-5 dark:border-white/10 dark:bg-lighterDark/60">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <FiTag className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <div>
+            <p className="text-2xl font-bold text-zinc-900 dark:text-white">
+              {stats.totalTags}
+            </p>
+            <p className="text-xs text-zinc-600 dark:text-zinc-400">
+              Indexed Topics & Tags
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Explore Topics */}
+      <section>
+        <div className="mb-6 flex items-end justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
+              Explore Documentation Tracks
+            </h2>
+            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+              Jump directly into a core web technology or curated reference guide.
+            </p>
+          </div>
+          <Link
+            href="/docs"
+            className="hidden items-center gap-1 text-sm font-medium text-emerald-600 hover:text-emerald-500 dark:text-emerald-400 sm:inline-flex"
+          >
+            <span>View catalog</span>
+            <FiArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          {featuredTopics.map((topic) => (
+            <div
+              key={topic.id}
+              className="group flex flex-col justify-between rounded-2xl border border-zinc-900/10 bg-white/80 p-5 shadow-sm transition hover:border-emerald-500/40 hover:shadow-md dark:border-white/10 dark:bg-lighterDark/60 dark:hover:border-emerald-400/40"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-base font-semibold text-zinc-900 transition group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
+                    <Link href={topic.href}>{topic.title}</Link>
+                  </h3>
+                  {topic.children.length > 0 && (
+                    <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-2xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+                      {topic.children.length}{" "}
+                      {topic.children.length === 1 ? "guide" : "guides"}
+                    </span>
+                  )}
+                </div>
+
+                {topic.children.length > 0 && (
+                  <ul className="mt-3 space-y-1.5 border-t border-zinc-900/5 pt-3 dark:border-white/5">
+                    {topic.children.slice(0, 3).map((child) => (
+                      <li key={child.id}>
+                        <Link
+                          href={child.href}
+                          className="block truncate text-xs text-zinc-600 transition hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400"
+                        >
+                          → {child.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <div className="mt-4 pt-2">
+                <Link
+                  href={topic.href}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 transition hover:text-emerald-500 dark:text-emerald-400"
+                >
+                  <span>Open guide</span>
+                  <FiArrowRight
+                    className="h-3.5 w-3.5 transition group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
