@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { FaGithub } from "react-icons/fa6";
 import { FiMenu, FiSearch, FiX } from "react-icons/fi";
@@ -90,20 +89,7 @@ export default function Header({ sidebarSections }: HeaderProps) {
               )}
             </button>
 
-            <Link
-              aria-label={`${siteConfig.name} Home`}
-              href="/"
-              className="shrink-0 lg:hidden"
-            >
-              <Image
-                src="/logo.png"
-                alt={siteConfig.name}
-                className="h-auto w-9 object-cover"
-                width={36}
-                height={36}
-                sizes="36px"
-              />
-            </Link>
+            <Logo compact />
 
             <div className="hidden lg:flex lg:w-64 lg:items-center xl:w-72">
               <Logo />
