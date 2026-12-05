@@ -24,7 +24,7 @@ export default function TaxonomyGrid({
   const badge = TYPE_HEADINGS[type];
 
   return (
-    <section className="mx-auto max-w-5xl px-2 sm:px-4 lg:px-8">
+    <section className="mx-auto max-w-5xl sm:px-2 lg:px-6">
       <Breadcrumbs
         items={[
           { label: "Docs", href: "/docs" },
@@ -32,11 +32,11 @@ export default function TaxonomyGrid({
         ]}
       />
 
-      <header className="mb-10 border-b border-zinc-900/10 pb-6 dark:border-white/10">
+      <header className="mb-8 border-b border-zinc-900/10 pb-6 dark:border-white/10 sm:mb-10">
         <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
           {badge}
         </p>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
+        <h1 className="mt-2 break-words text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
           {label}
         </h1>
         <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
@@ -44,7 +44,7 @@ export default function TaxonomyGrid({
         </p>
       </header>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-5 sm:gap-6">
         {docs.map((doc) => (
           <article
             key={doc.id}
@@ -82,7 +82,7 @@ export default function TaxonomyGrid({
 
             <div className="mt-5 flex flex-col gap-3 border-t border-zinc-900/5 pt-4 dark:border-white/5">
               {doc.tags.length > 0 && (
-                <div className="flex flex-wrap gap-1.5">
+                <div className="tag-list gap-1.5">
                   {doc.tags.slice(0, 4).map((tag) => (
                     <Tag key={tag} tag={tag} />
                   ))}

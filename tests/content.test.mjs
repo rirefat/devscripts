@@ -58,6 +58,7 @@ test("renderMarkdown renders GFM tables, heading IDs, tabindex, highlight spans,
 
   const { html, headings } = await renderMarkdown(md);
 
+  assert.match(html, /class="table-scroll-wrapper"/);
   assert.match(html, /<table>/);
   assert.match(html, /<h2 id="overview" tabindex="-1">Overview<\/h2>/);
   assert.match(html, /<h3 id="code-example" tabindex="-1">Code Example<\/h3>/);

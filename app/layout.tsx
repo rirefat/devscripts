@@ -57,7 +57,7 @@ export default function RootLayout({
 
         <div className="pt-14 lg:pl-72 xl:pl-80">
           <div className="relative px-4 sm:px-6 lg:px-8">
-            <main className="flex-auto py-10 lg:py-12">
+            <main className="flex-auto py-6 sm:py-10 lg:py-12">
               {/* Ambient Green Top Overlay */}
               <div
                 aria-hidden="true"

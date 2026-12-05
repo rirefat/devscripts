@@ -12,33 +12,33 @@ export default function HomePage() {
   );
 
   return (
-    <div className="mx-auto max-w-6xl space-y-16 px-2 sm:px-4 lg:px-8">
+    <div className="mx-auto max-w-6xl space-y-12 sm:space-y-16 sm:px-2 lg:px-6">
       {/* Hero Section */}
-      <section className="grid grid-cols-1 items-center gap-12 lg:grid-cols-5 lg:gap-10">
+      <section className="grid grid-cols-1 items-center gap-8 sm:gap-12 lg:grid-cols-5 lg:gap-10">
         <div className="flex flex-col justify-center lg:col-span-2">
           <span className="inline-flex w-fit items-center rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/20">
             {siteConfig.tagline}
           </span>
 
-          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl">
+          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-5xl xl:text-6xl">
             {siteConfig.name}
           </h1>
 
-          <p className="mt-5 text-base leading-7 text-slate-700 dark:text-zinc-300 lg:text-lg lg:leading-8">
+          <p className="mt-4 text-sm leading-6 text-slate-700 dark:text-zinc-300 sm:mt-5 sm:text-base sm:leading-7 lg:text-lg lg:leading-8">
             {siteConfig.description}
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
             <Link
               href="/docs/introduction"
-              className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-700 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-700 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400 sm:w-auto"
             >
               <span>Get Started</span>
               <FiArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/docs"
-              className="inline-flex items-center gap-2 rounded-lg border border-zinc-900/15 bg-white/70 px-5 py-3 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-100 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-zinc-900/15 bg-white/70 px-5 py-3 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-100 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10 sm:w-auto"
             >
               <span>Browse All Docs</span>
             </Link>
@@ -109,9 +109,9 @@ export default function HomePage() {
 
       {/* Explore Topics */}
       <section>
-        <div className="mb-6 flex items-end justify-between gap-4">
+        <div className="mb-6 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
+            <h2 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-white sm:text-2xl">
               Explore Documentation Tracks
             </h2>
             <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
@@ -120,14 +120,14 @@ export default function HomePage() {
           </div>
           <Link
             href="/docs"
-            className="hidden items-center gap-1 text-sm font-medium text-emerald-600 hover:text-emerald-500 dark:text-emerald-400 sm:inline-flex"
+            className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-emerald-600 hover:text-emerald-500 dark:text-emerald-400"
           >
             <span>View catalog</span>
             <FiArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-4 sm:gap-5">
           {featuredTopics.map((topic) => (
             <div
               key={topic.id}

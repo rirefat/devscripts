@@ -181,7 +181,7 @@ export default function CommandSearchDialog({
       ref={dialogRef}
       aria-labelledby={titleId}
       {...closedByProps}
-      className="command-dialog m-auto mt-[10dvh] w-[min(92dvw,38rem)] overflow-hidden rounded-xl border border-zinc-900/10 bg-white p-0 text-zinc-900 shadow-2xl backdrop:bg-zinc-950/45 backdrop:backdrop-blur-sm dark:border-white/10 dark:bg-lighterDark dark:text-zinc-100"
+      className="command-dialog m-auto mt-[4dvh] w-[min(94dvw,38rem)] overflow-hidden rounded-xl border border-zinc-900/10 bg-white p-0 text-zinc-900 shadow-2xl backdrop:bg-zinc-950/45 backdrop:backdrop-blur-sm dark:border-white/10 dark:bg-lighterDark dark:text-zinc-100 sm:mt-[10dvh]"
     >
       <h1 id={titleId} className="sr-only">
         Search documentation
@@ -236,7 +236,7 @@ export default function CommandSearchDialog({
         </button>
       </div>
 
-      <div className="max-h-[min(60dvh,26rem)] overflow-y-auto p-2">
+      <div className="sidebar-scroller max-h-[min(56dvh,24rem)] overflow-y-auto p-2 sm:max-h-[min(60dvh,26rem)]">
         <p className="px-2.5 pb-1.5 pt-1 text-2xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
           {isLoading
             ? "Loading index..."
@@ -316,12 +316,12 @@ export default function CommandSearchDialog({
       </div>
 
       <div className="flex items-center justify-between border-t border-zinc-900/10 px-4 py-2 text-2xs text-zinc-500 dark:border-white/10 dark:text-zinc-400">
-        <span className="flex items-center gap-3">
+        <span className="hidden items-center gap-3 sm:flex">
           <span>↑↓ Navigate</span>
           <span>↵ Open</span>
           <span>Esc Close</span>
         </span>
-        <span>{documents.length} docs indexed</span>
+        <span className="sm:ml-auto">{documents.length} docs indexed</span>
       </div>
     </dialog>
   );

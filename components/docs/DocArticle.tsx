@@ -43,18 +43,18 @@ export default function DocArticle({
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-2 sm:px-4 lg:px-8">
+    <div className="mx-auto max-w-6xl sm:px-2 lg:px-6">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="flex items-start gap-12">
-        <div className="min-w-0 flex-1">
+      <div className="flex items-start gap-8 xl:gap-10 2xl:gap-12">
+        <div className="min-w-0 flex-1 max-w-3xl">
           <Breadcrumbs items={breadcrumbs} />
 
           <article className="prose dark:prose-invert max-w-none">
-            <header className="not-prose mb-8 border-b border-zinc-900/10 pb-6 dark:border-white/10">
+            <header className="not-prose mb-6 border-b border-zinc-900/10 pb-6 dark:border-white/10 sm:mb-8">
               {doc.category && (
                 <Link
                   href={`/categories/${encodeURIComponent(doc.category.toLowerCase())}`}
@@ -64,11 +64,11 @@ export default function DocArticle({
                 </Link>
               )}
 
-              <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
+              <h1 className="text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-3xl lg:text-4xl">
                 {doc.title}
               </h1>
 
-              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-zinc-600 dark:text-zinc-400">
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-zinc-600 dark:text-zinc-400 sm:mt-4 sm:gap-x-5">
                 {doc.date && (
                   <span className="inline-flex items-center gap-1.5">
                     <FiCalendar className="h-3.5 w-3.5" aria-hidden="true" />
@@ -95,7 +95,7 @@ export default function DocArticle({
               </div>
 
               {doc.tags.length > 0 && (
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="tag-list mt-4 gap-2">
                   {doc.tags.map((tag) => (
                     <Tag key={tag} tag={tag} />
                   ))}
@@ -103,16 +103,18 @@ export default function DocArticle({
               )}
             </header>
 
+            <TableOfContents headings={doc.headings} variant="inline" />
+
             <CodeBlockEnhancer html={doc.contentHTML} />
           </article>
 
-          <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-zinc-900/10 pt-6 dark:border-white/10 sm:flex-row sm:items-center">
+          <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-zinc-900/10 pt-6 dark:border-white/10 sm:mt-12 sm:flex-row sm:items-center">
             <Feedback docId={doc.id} />
             <a
               href={getEditDocUrl(doc.relativePath)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 transition hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400"
+              className="inline-flex items-center gap-1.5 py-1 text-xs font-medium text-zinc-500 transition hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400"
             >
               <FiEdit3 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Edit this page on GitHub</span>
@@ -122,7 +124,7 @@ export default function DocArticle({
           <DocPagination pagination={pagination} />
         </div>
 
-        <TableOfContents headings={doc.headings} />
+        <TableOfContents headings={doc.headings} variant="sidebar" />
       </div>
     </div>
   );

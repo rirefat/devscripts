@@ -18,14 +18,14 @@ export default function Guides() {
   }
 
   return (
-    <section className="defer-below-fold mx-auto my-16 max-w-6xl px-2 sm:px-4 lg:px-8">
+    <section className="defer-below-fold mx-auto my-12 max-w-6xl sm:my-16 sm:px-2 lg:px-6">
       <h2
         id="guides"
         className="scroll-mt-24 text-lg font-semibold text-zinc-900 dark:text-white"
       >
         Featured Guides
       </h2>
-      <div className="not-prose mt-4 grid grid-cols-1 gap-8 border-t border-zinc-900/10 pt-8 dark:border-white/10 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="not-prose mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-6 border-t border-zinc-900/10 pt-8 dark:border-white/10 sm:gap-8">
         {siteConfig.featuredGuides.map((guide) => (
           <div key={guide.href} className="group flex flex-col justify-between">
             <div>

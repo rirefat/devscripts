@@ -20,12 +20,12 @@ export default function DocsIndexPage() {
   const tags = getTaxonomySummaries(allDocs, "tag");
 
   return (
-    <div className="mx-auto max-w-5xl space-y-12 px-2 sm:px-4 lg:px-8">
+    <div className="mx-auto max-w-5xl space-y-10 sm:space-y-12 sm:px-2 lg:px-6">
       <header className="border-b border-zinc-900/10 pb-6 dark:border-white/10">
         <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
           Knowledge Base
         </p>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
+        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
           All Documentation
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">
@@ -44,7 +44,7 @@ export default function DocsIndexPage() {
           <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
             Categories
           </h2>
-          <div className="flex flex-wrap gap-2">
+          <div className="tag-list gap-2">
             {categories.map((cat) => (
               <Link
                 key={cat.slug}
@@ -69,7 +69,7 @@ export default function DocsIndexPage() {
               {section.title}
             </h2>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-5 sm:gap-6">
               {section.items.map((topic) => {
                 const summary = docsById.get(topic.id);
                 return (
@@ -154,7 +154,7 @@ export default function DocsIndexPage() {
           <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
             Popular Tags
           </h2>
-          <div className="flex flex-wrap gap-2">
+          <div className="tag-list gap-2">
             {tags.map((tag) => (
               <Tag key={tag.slug} tag={tag.name} />
             ))}

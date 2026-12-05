@@ -31,6 +31,11 @@ html {
   scroll-behavior: smooth;
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   scrollbar-width: thin;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
 }
 
 @supports not (scrollbar-color: auto) {
@@ -61,6 +66,105 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
+}
+
+/* Calm, ultra-smooth full-page theme cross-dissolve */
+@keyframes theme-dissolve-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Prevent child CSS transitions from polluting the View Transition "new" snapshot */
+html[data-theme-transition="dissolve"] *,
+html[data-theme-transition="dissolve"] *::before,
+html[data-theme-transition="dissolve"] *::after {
+  transition: none !important;
+}
+
+::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-dissolve-in 700ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Soothing color-dissolve fallback for browsers without View Transitions */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition:
+    background-color 650ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    color 650ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    border-color 650ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    fill 650ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    filter 650ms cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+}
+
+/* Gentle Sun / Moon icon cross-fade (compositor-only opacity + scale/rotate) */
+.theme-icon-sun {
+  opacity: 0;
+  rotate: -30deg;
+  scale: 0.85;
+}
+
+.theme-icon-moon {
+  opacity: 1;
+  rotate: 0deg;
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-icon-sun,
+  .theme-icon-moon {
+    transition:
+      rotate 380ms cubic-bezier(0.4, 0, 0.2, 1),
+      scale 380ms cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 320ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-sun {
+  opacity: 1;
+  rotate: 0deg;
+  scale: 1;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-moon {
+  opacity: 0;
+  rotate: 30deg;
+  scale: 0.85;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
+    .theme-icon-sun {
+    opacity: 1;
+    rotate: 0deg;
+    scale: 1;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
+    .theme-icon-moon {
+    opacity: 0;
+    rotate: 30deg;
+    scale: 0.85;
+  }
 }
 
 /* CSS containment & off-screen rendering deferral for below-the-fold sections */
@@ -98,9 +202,53 @@ dialog::backdrop {
   }
 }
 
+/* Balanced wrapping for tag clouds and pill groups */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+}
+
+/* Sidebar & nested scroller stability */
+.sidebar-scroller {
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+
 /* Offset heading anchor jumps below the fixed header */
 .prose :is(h2, h3, h4, h5, h6) {
   scroll-margin-top: 5rem;
+}
+
+/* Prevent long inline code tokens and URLs from overflowing narrow screens */
+.prose :not(pre) > code,
+.prose a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Responsive GFM tables */
+.prose .table-scroll-wrapper {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(148 163 184 / 0.25);
+}
+
+.prose .table-scroll-wrapper table {
+  margin-top: 0;
+  margin-bottom: 0;
+  min-inline-size: 32rem;
+  font-size: 0.8125rem;
+}
+
+.prose .table-scroll-wrapper th,
+.prose .table-scroll-wrapper td {
+  padding: 0.65rem 0.875rem;
 }
 
 /* Syntax-highlighted code blocks + toolbar */
@@ -108,6 +256,7 @@ dialog::backdrop {
   position: relative;
   margin-top: 1.5rem;
   margin-bottom: 1.5rem;
+  max-inline-size: 100%;
   overflow: hidden;
   border-radius: 0.75rem;
   border: 1px solid rgb(148 163 184 / 0.2);
@@ -162,15 +311,24 @@ dialog::backdrop {
 .prose pre code {
   display: block;
   overflow-x: auto;
-  padding: 1.15rem 1.25rem;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 1rem;
   background-color: transparent;
   box-shadow: none;
   border-radius: 0;
   color: #e2e8f0;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   line-height: 1.65;
+}
+
+@media (min-width: 640px) {
+  .prose pre code {
+    padding: 1.15rem 1.25rem;
+    font-size: 0.85rem;
+  }
 }
 
 /* Highlight.js token palette (GitHub Dark-inspired) */

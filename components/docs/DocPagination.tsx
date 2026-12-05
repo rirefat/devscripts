@@ -13,9 +13,9 @@ export default function DocPagination({ pagination }: DocPaginationProps) {
   return (
     <nav
       aria-label="Document pagination"
-      className="mt-12 grid grid-cols-1 gap-4 border-t border-zinc-900/10 pt-8 dark:border-white/10 sm:grid-cols-2"
+      className="mt-10 grid grid-cols-1 gap-3 border-t border-zinc-900/10 pt-8 dark:border-white/10 sm:mt-12 sm:grid-cols-2 sm:gap-4"
     >
-      <div>
+      <div className={previous ? "" : "hidden sm:block"}>
         {previous && (
           <Link
             href={previous.href}
@@ -25,14 +25,14 @@ export default function DocPagination({ pagination }: DocPaginationProps) {
               <FiArrowLeft className="h-3.5 w-3.5 transition group-hover:-translate-x-0.5" />
               Previous
             </span>
-            <span className="mt-1.5 text-sm font-semibold text-zinc-900 group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
+            <span className="mt-1.5 break-words text-sm font-semibold text-zinc-900 group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
               {previous.title}
             </span>
           </Link>
         )}
       </div>
 
-      <div>
+      <div className={next ? "" : "hidden sm:block"}>
         {next && (
           <Link
             href={next.href}
@@ -42,7 +42,7 @@ export default function DocPagination({ pagination }: DocPaginationProps) {
               Next
               <FiArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
             </span>
-            <span className="mt-1.5 text-sm font-semibold text-zinc-900 group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
+            <span className="mt-1.5 break-words text-sm font-semibold text-zinc-900 group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
               {next.title}
             </span>
           </Link>

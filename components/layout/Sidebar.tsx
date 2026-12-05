@@ -24,6 +24,10 @@ export default function Sidebar({
   >({});
 
   useEffect(() => {
+    setShowDropdown(false);
+  }, [pathName, setShowDropdown]);
+
+  useEffect(() => {
     if (!showDropdown) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -101,7 +105,7 @@ export default function Sidebar({
                           onClick={closeDropdown}
                           href={rootNode.href}
                           title={rootNode.title}
-                          className={`flex min-w-0 items-center justify-between gap-2 rounded-r-md py-1.5 pl-4 pr-2 text-sm transition ${
+                          className={`flex min-w-0 items-center justify-between gap-2 rounded-r-md py-2 pl-4 pr-2 text-sm transition lg:py-1.5 ${
                             rootActive
                               ? "bg-emerald-500/10 font-semibold text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-400"
                               : hasActiveChild
@@ -142,7 +146,7 @@ export default function Sidebar({
                                     onClick={closeDropdown}
                                     href={subRoot.href}
                                     title={subRoot.title}
-                                    className={`flex min-w-0 items-start gap-2 rounded-r-md py-1 pl-6 pr-2 text-xs leading-5 transition ${
+                                    className={`flex min-w-0 items-start gap-2 rounded-r-md py-1.5 pl-6 pr-2 text-xs leading-5 transition lg:py-1 ${
                                       subActive
                                         ? "bg-emerald-500/10 font-semibold text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-400"
                                         : "text-zinc-600 hover:bg-zinc-900/5 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/5 dark:hover:text-white"
@@ -178,7 +182,7 @@ export default function Sidebar({
       {/* Desktop Fixed Sidepanel (strictly vertical scroll only, zero horizontal scrollbar) */}
       <aside
         aria-label="Documentation sidebar"
-        className="fixed bottom-0 left-0 top-14 z-30 hidden w-72 overflow-y-auto overflow-x-hidden border-r border-zinc-900/10 bg-white/75 px-4 py-6 backdrop-blur-sm dark:border-white/10 dark:bg-dark/75 lg:block xl:w-80 xl:px-5"
+        className="sidebar-scroller fixed bottom-0 left-0 top-14 z-30 hidden w-72 overflow-y-auto overflow-x-hidden border-r border-zinc-900/10 bg-white/75 px-4 pb-10 pt-6 backdrop-blur-sm dark:border-white/10 dark:bg-dark/75 lg:block xl:w-80 xl:px-5"
       >
         <nav aria-label="Documentation" className="min-w-0">
           {renderSectionList()}
@@ -197,7 +201,7 @@ export default function Sidebar({
           <aside
             id="mobile-sidebar"
             aria-label="Mobile navigation"
-            className="fixed bottom-0 left-0 top-14 z-50 w-72 max-w-[85dvw] overflow-y-auto overflow-x-hidden border-r border-zinc-900/10 bg-white px-4 py-5 shadow-2xl dark:border-white/10 dark:bg-lighterDark"
+            className="sidebar-scroller fixed bottom-0 left-0 top-14 z-50 w-72 max-w-[85dvw] overflow-y-auto overflow-x-hidden border-r border-zinc-900/10 bg-white px-4 pb-12 pt-5 shadow-2xl dark:border-white/10 dark:bg-lighterDark"
           >
             {/* Mobile Main Menu */}
             <nav
@@ -221,7 +225,7 @@ export default function Sidebar({
                         href={item.href}
                         aria-current={active ? "page" : undefined}
                         onClick={closeDropdown}
-                        className={`block rounded-md px-2.5 py-1.5 text-sm transition ${
+                        className={`block rounded-md px-2.5 py-2 text-sm transition ${
                           active
                             ? "bg-emerald-500/10 font-semibold text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-400"
                             : "text-zinc-700 hover:bg-zinc-900/5 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/5 dark:hover:text-white"

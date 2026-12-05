@@ -1,20 +1,30 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { FiChevronDown, FiList } from "react-icons/fi";
 import type { TocHeading } from "@/types/docs";
 
 interface TableOfContentsProps {
   headings: TocHeading[];
+  variant?: "sidebar" | "inline";
 }
 
-export default function TableOfContents({ headings }: TableOfContentsProps) {
+export default function TableOfContents({
+  headings,
+  variant = "sidebar",
+}: TableOfContentsProps) {
   const navRef = useRef<HTMLElement>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const panelId = useId();
 
   useEffect(() => {
+    if (variant !== "sidebar") return;
     const nav = navRef.current;
     if (!nav || headings.length === 0) return;
 
-    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>("a[href^='#']"));
+    const links = Array.from(
+      nav.querySelectorAll<HTMLAnchorElement>("a[href^='#']")
+    );
     if (links.length === 0) return;
 
     const supportsNativeScrollspy =
@@ -74,26 +84,81 @@ export default function TableOfContents({ headings }: TableOfContentsProps) {
     }
 
     return () => observer.disconnect();
-  }, [headings]);
+  }, [headings, variant]);
 
   if (headings.length === 0) {
     return null;
   }
 
+  if (variant === "inline") {
+    return (
+      <div className="not-prose mb-8 rounded-xl border border-zinc-900/10 bg-zinc-50/80 dark:border-white/10 dark:bg-lighterDark/60 xl:hidden">
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-expanded={mobileOpen}
+          aria-controls={panelId}
+          className="flex w-full items-center justify-between gap-2 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-zinc-900 dark:text-white"
+        >
+          <span className="inline-flex items-center gap-2">
+            <FiList
+              className="h-4 w-4 text-emerald-600 dark:text-emerald-400"
+              aria-hidden="true"
+            />
+            <span>On This Page</span>
+            <span className="rounded-full bg-zinc-200/80 px-1.5 py-0.5 text-2xs font-medium text-zinc-600 dark:bg-white/10 dark:text-zinc-400">
+              {headings.length}
+            </span>
+          </span>
+          <FiChevronDown
+            aria-hidden="true"
+            className={`h-4 w-4 text-zinc-500 transition-transform duration-200 ${
+              mobileOpen ? "rotate-180" : "rotate-0"
+            }`}
+          />
+        </button>
+
+        {mobileOpen && (
+          <nav
+            id={panelId}
+            aria-label="On this page"
+            className="border-t border-zinc-900/10 px-4 py-3 dark:border-white/10"
+          >
+            <ul className="space-y-1 text-sm">
+              {headings.map((heading) => (
+                <li key={heading.id}>
+                  <a
+                    href={`#${heading.id}`}
+                    onClick={() => setMobileOpen(false)}
+                    className={`block rounded-md py-1.5 text-zinc-600 transition hover:text-emerald-600 dark:text-zinc-300 dark:hover:text-emerald-400 ${
+                      heading.level === 3 ? "pl-4 text-xs" : "font-medium"
+                    }`}
+                  >
+                    {heading.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </div>
+    );
+  }
+
   return (
-    <aside className="hidden xl:block xl:w-60 xl:shrink-0">
-      <div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto pl-2">
+    <aside className="hidden xl:block xl:w-56 xl:shrink-0 2xl:w-64">
+      <div className="sidebar-scroller sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto overflow-x-hidden pl-2">
         <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-zinc-900 dark:text-white">
           On This Page
         </p>
         <nav ref={navRef} aria-label="On this page" className="toc-scrollspy">
           <ul className="space-y-1.5 border-l border-zinc-900/10 text-xs dark:border-white/10">
             {headings.map((heading) => (
-              <li key={heading.id}>
+              <li key={heading.id} className="min-w-0">
                 <a
                   href={`#${heading.id}`}
-                  className={`toc-link block border-l-2 border-transparent py-0.5 text-zinc-600 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white ${
-                    heading.level === 3 ? "pl-6" : "pl-3"
+                  className={`toc-link block break-words border-l-2 border-transparent py-0.5 text-zinc-600 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white ${
+                    heading.level === 3 ? "pl-5" : "pl-3"
                   }`}
                 >
                   {heading.text}

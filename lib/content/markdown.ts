@@ -110,6 +110,31 @@ function rehypeDocsEnhancements() {
         }
       }
 
+      // 3. Wrap GFM tables in an accessible horizontal scroll container for mobile screens
+      const isWrapper =
+        node.type === "element" &&
+        Array.isArray(node.properties?.className) &&
+        node.properties.className.includes("table-scroll-wrapper");
+
+      if (!isWrapper && Array.isArray(node.children)) {
+        for (let i = 0; i < node.children.length; i++) {
+          const child = node.children[i];
+          if (child.type === "element" && child.tagName === "table") {
+            node.children[i] = {
+              type: "element",
+              tagName: "div",
+              properties: {
+                className: ["table-scroll-wrapper"],
+                tabIndex: 0,
+                role: "region",
+                ariaLabel: "Scrollable data table",
+              },
+              children: [child],
+            };
+          }
+        }
+      }
+
       if (Array.isArray(node.children)) {
         for (const child of node.children) {
           visit(child);
