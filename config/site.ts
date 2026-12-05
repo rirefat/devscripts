@@ -14,6 +14,7 @@ export const SIDEBAR_SECTION_ORDER = [
   "Getting Started",
   "Frontend",
   "Backend",
+  "AI",
   "Tools & Resources",
   "Community",
 ] as const;
@@ -45,6 +46,11 @@ export const siteConfig = {
       label: "Backend",
       href: "/categories/backend",
       matchPrefix: "/categories/backend",
+    },
+    {
+      label: "AI",
+      href: "/categories/ai",
+      matchPrefix: "/categories/ai",
     },
     {
       label: "Resources",

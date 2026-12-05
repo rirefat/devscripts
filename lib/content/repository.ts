@@ -80,6 +80,9 @@ export function resolveSectionName(
   if (normalizedCategory === "backend") {
     return "Backend";
   }
+  if (normalizedCategory === "ai") {
+    return "AI";
+  }
   if (
     normalizedCategory.includes("tool") ||
     normalizedCategory.includes("resource")
