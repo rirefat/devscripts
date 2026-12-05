@@ -62,6 +62,8 @@ test("renderMarkdown renders GFM tables, heading IDs, tabindex, highlight spans,
   assert.match(html, /<h2 id="overview" tabindex="-1">Overview<\/h2>/);
   assert.match(html, /<h3 id="code-example" tabindex="-1">Code Example<\/h3>/);
   assert.match(html, /class="hljs language-javascript"/);
+  assert.match(html, /class="code-block-toolbar"/);
+  assert.match(html, /class="code-block-copy"/);
   assert.deepEqual(headings, [
     { id: "overview", text: "Overview", level: 2 },
     { id: "code-example", text: "Code Example", level: 3 },

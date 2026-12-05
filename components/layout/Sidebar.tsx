@@ -5,10 +5,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FiChevronDown } from "react-icons/fi";
 import { siteConfig } from "@/config/site";
-import type { NavSection } from "@/types/docs";
+import type { SidebarSection } from "@/types/docs";
 
 interface SidebarProps {
-  sections: NavSection[];
+  sections: SidebarSection[];
   showDropdown: boolean;
   setShowDropdown: (open: boolean) => void;
 }

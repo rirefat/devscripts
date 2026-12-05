@@ -48,6 +48,18 @@ export interface NavSection {
   items: NavItem[];
 }
 
+export interface SidebarNavItem {
+  id: string;
+  title: string;
+  href: string;
+  children: Array<{ id: string; title: string; href: string }>;
+}
+
+export interface SidebarSection {
+  title: string;
+  items: SidebarNavItem[];
+}
+
 export interface DocPaginationLink {
   id: string;
   title: string;

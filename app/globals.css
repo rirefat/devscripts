@@ -63,6 +63,16 @@ dialog::backdrop {
   overscroll-behavior: contain;
 }
 
+/* CSS containment & off-screen rendering deferral for below-the-fold sections */
+.contain-card {
+  contain: layout style paint;
+}
+
+.defer-below-fold {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 16rem;
+}
+
 /* Native CSS scrollspy with IntersectionObserver fallback class */
 .toc-scrollspy {
   scroll-target-group: auto;

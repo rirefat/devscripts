@@ -1,25 +1,57 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { FaGithub } from "react-icons/fa6";
-import type { NavSection, SearchDocument } from "@/types/docs";
+import { FiMenu, FiSearch, FiX } from "react-icons/fi";
+import type { SidebarSection } from "@/types/docs";
 import { siteConfig } from "@/config/site";
 import Logo from "./Logo";
 import Sidebar from "./Sidebar";
 import ThemeToggle from "./ThemeToggle";
-import CommandSearch from "@/components/search/CommandSearch";
+
+const CommandSearchDialog = dynamic(
+  () => import("@/components/search/CommandSearchDialog"),
+  { ssr: false }
+);
 
 interface HeaderProps {
-  navSections: NavSection[];
-  searchIndex: SearchDocument[];
+  sidebarSections: SidebarSection[];
 }
 
-export default function Header({ navSections, searchIndex }: HeaderProps) {
+export default function Header({ sidebarSections }: HeaderProps) {
   const [showDropdown, setShowDropdown] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchMounted, setSearchMounted] = useState(false);
   const pathName = usePathname();
+
+  const openSearch = useCallback(() => {
+    setSearchMounted(true);
+    setSearchOpen(true);
+  }, []);
+
+  const closeSearch = useCallback(() => {
+    setSearchOpen(false);
+  }, []);
+
+  useEffect(() => {
+    const handleGlobalKeyDown = (event: KeyboardEvent) => {
+      if (
+        (event.metaKey || event.ctrlKey) &&
+        event.key.toLowerCase() === "k"
+      ) {
+        event.preventDefault();
+        setSearchMounted(true);
+        setSearchOpen((prev) => !prev);
+      }
+    };
+
+    document.addEventListener("keydown", handleGlobalKeyDown);
+    return () => document.removeEventListener("keydown", handleGlobalKeyDown);
+  }, []);
 
   const isNavItemActive = (href: string, matchPrefix?: string) => {
     if (href === "/") return pathName === "/";
@@ -31,7 +63,10 @@ export default function Header({ navSections, searchIndex }: HeaderProps) {
           pathName !== "/docs/contribution-guidelines")
       );
     }
-    return pathName === href || (matchPrefix ? pathName.startsWith(matchPrefix) : false);
+    return (
+      pathName === href ||
+      (matchPrefix ? pathName.startsWith(matchPrefix) : false)
+    );
   };
 
   return (
@@ -46,16 +81,13 @@ export default function Header({ navSections, searchIndex }: HeaderProps) {
               aria-label="Toggle navigation"
               aria-expanded={showDropdown}
               aria-controls="mobile-sidebar"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition hover:bg-zinc-900/5 dark:hover:bg-white/10 lg:hidden"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-zinc-700 transition hover:bg-zinc-900/5 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white lg:hidden"
             >
-              <Image
-                src={showDropdown ? "/close.svg" : "/hamburger.svg"}
-                height={18}
-                width={18}
-                alt=""
-                aria-hidden="true"
-                className="h-4 w-4 dark:invert"
-              />
+              {showDropdown ? (
+                <FiX className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <FiMenu className="h-5 w-5" aria-hidden="true" />
+              )}
             </button>
 
             <Link
@@ -67,9 +99,9 @@ export default function Header({ navSections, searchIndex }: HeaderProps) {
                 src="/logo.png"
                 alt={siteConfig.name}
                 className="h-auto w-9 object-cover"
-                width={72}
-                height={72}
-                priority
+                width={36}
+                height={36}
+                sizes="36px"
               />
             </Link>
 
@@ -77,9 +109,15 @@ export default function Header({ navSections, searchIndex }: HeaderProps) {
               <Logo />
             </div>
 
-            <div className="min-w-0 flex-1 lg:hidden">
-              <CommandSearch documents={searchIndex} compact />
-            </div>
+            <button
+              type="button"
+              onClick={openSearch}
+              aria-label="Search documentation"
+              className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-full bg-white px-3 text-sm text-zinc-500 ring-1 ring-zinc-900/10 transition hover:ring-zinc-900/20 dark:bg-white/5 dark:text-zinc-400 dark:ring-inset dark:ring-white/10 dark:hover:ring-white/20 lg:hidden"
+            >
+              <FiSearch className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="truncate">Search docs...</span>
+            </button>
           </div>
 
           {/* Center: Dedicated Top Navigation Menu (Desktop) */}
@@ -112,7 +150,18 @@ export default function Header({ navSections, searchIndex }: HeaderProps) {
 
           {/* Right: Search, Theme Toggle, GitHub */}
           <div className="flex shrink-0 items-center gap-2">
-            <CommandSearch documents={searchIndex} />
+            <button
+              type="button"
+              onClick={openSearch}
+              aria-label="Search documentation"
+              className="hidden h-9 w-44 items-center gap-2 rounded-full bg-white px-3 text-sm text-zinc-500 ring-1 ring-zinc-900/10 transition hover:ring-zinc-900/20 dark:bg-white/5 dark:text-zinc-400 dark:ring-inset dark:ring-white/10 dark:hover:ring-white/20 lg:flex xl:w-60"
+            >
+              <FiSearch className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="truncate">Search docs...</span>
+              <kbd className="ml-auto hidden shrink-0 rounded bg-zinc-100 px-1.5 py-0.5 font-sans text-2xs font-medium text-zinc-500 ring-1 ring-zinc-900/10 dark:bg-zinc-800 dark:text-zinc-400 dark:ring-white/10 sm:inline-block">
+                ⌘K
+              </kbd>
+            </button>
             <ThemeToggle />
             <Link
               href={siteConfig.github.repoUrl}
@@ -127,9 +176,14 @@ export default function Header({ navSections, searchIndex }: HeaderProps) {
         </div>
       </header>
 
+      {/* Lazy-mounted single Command Palette instance */}
+      {searchMounted && (
+        <CommandSearchDialog open={searchOpen} onClose={closeSearch} />
+      )}
+
       {/* Categorized Documentation Sidebar & Mobile Drawer */}
       <Sidebar
-        sections={navSections}
+        sections={sidebarSections}
         showDropdown={showDropdown}
         setShowDropdown={setShowDropdown}
       />

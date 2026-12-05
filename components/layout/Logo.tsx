@@ -13,9 +13,9 @@ export default function Logo() {
         src="/logo-full.png"
         alt={siteConfig.name}
         className="h-auto w-36 xl:w-40"
-        width={250}
-        height={64}
-        priority
+        width={160}
+        height={41}
+        sizes="(min-width: 1280px) 160px, 144px"
       />
     </Link>
   );

@@ -24,14 +24,26 @@ function getHastText(node: HastNode): string {
   return "";
 }
 
-function createTocCollectorPlugin(headings: TocHeading[]) {
-  return function collectHeadings() {
-    return (tree: HastNode) => {
-      const visit = (node: HastNode) => {
-        if (
-          node.type === "element" &&
-          (node.tagName === "h2" || node.tagName === "h3")
-        ) {
+function getCodeLanguage(codeNode: HastNode): string {
+  const className = codeNode.properties?.className;
+  const classes = Array.isArray(className)
+    ? className.map(String)
+    : typeof className === "string"
+      ? className.split(/\s+/)
+      : [];
+
+  const langClass = classes.find((cls) => cls.startsWith("language-"));
+  return langClass ? langClass.replace("language-", "") : "code";
+}
+
+function rehypeDocsEnhancements() {
+  return (tree: HastNode, file: { data: Record<string, unknown> }) => {
+    const headings: TocHeading[] = [];
+
+    const visit = (node: HastNode) => {
+      if (node.type === "element") {
+        // 1. Collect ToC headings and add tabindex="-1" for accessible anchor focus
+        if (node.tagName === "h2" || node.tagName === "h3") {
           const id =
             typeof node.properties?.id === "string" ? node.properties.id : "";
           const text = getHastText(node).trim();
@@ -52,17 +64,72 @@ function createTocCollectorPlugin(headings: TocHeading[]) {
           }
         }
 
-        if (Array.isArray(node.children)) {
-          for (const child of node.children) {
-            visit(child);
+        // 2. Inject code block toolbar at build time (zero hydration DOM mutation, zero CLS)
+        if (node.tagName === "pre" && Array.isArray(node.children)) {
+          const codeChild = node.children.find(
+            (child) => child.type === "element" && child.tagName === "code"
+          );
+
+          if (codeChild) {
+            const langLabel = getCodeLanguage(codeChild);
+            const existingClasses = Array.isArray(node.properties?.className)
+              ? node.properties.className
+              : [];
+
+            node.properties = {
+              ...node.properties,
+              className: [...existingClasses, "code-block-enhanced"],
+            };
+
+            const toolbarNode: HastNode = {
+              type: "element",
+              tagName: "div",
+              properties: { className: ["code-block-toolbar"] },
+              children: [
+                {
+                  type: "element",
+                  tagName: "span",
+                  properties: { className: ["code-block-lang"] },
+                  children: [{ type: "text", value: langLabel }],
+                },
+                {
+                  type: "element",
+                  tagName: "button",
+                  properties: {
+                    type: "button",
+                    className: ["code-block-copy"],
+                    ariaLabel: `Copy ${langLabel} code`,
+                  },
+                  children: [{ type: "text", value: "Copy" }],
+                },
+              ],
+            };
+
+            node.children = [toolbarNode, ...node.children];
           }
         }
-      };
+      }
 
-      visit(tree);
+      if (Array.isArray(node.children)) {
+        for (const child of node.children) {
+          visit(child);
+        }
+      }
     };
+
+    visit(tree);
+    file.data.headings = headings;
   };
 }
+
+// Reusable singleton unified processor (avoids reconstructing pipeline per document)
+const markdownProcessor = remark()
+  .use(remarkGfm)
+  .use(remarkRehype)
+  .use(rehypeSlug)
+  .use(rehypeHighlight, { detect: false, ignoreMissing: true })
+  .use(rehypeDocsEnhancements)
+  .use(rehypeStringify);
 
 export interface RenderedMarkdown {
   html: string;
@@ -70,16 +137,10 @@ export interface RenderedMarkdown {
 }
 
 export async function renderMarkdown(markdown: string): Promise<RenderedMarkdown> {
-  const headings: TocHeading[] = [];
-
-  const file = await remark()
-    .use(remarkGfm)
-    .use(remarkRehype)
-    .use(rehypeSlug)
-    .use(createTocCollectorPlugin(headings))
-    .use(rehypeHighlight, { detect: false, ignoreMissing: true })
-    .use(rehypeStringify)
-    .process(markdown);
+  const file = await markdownProcessor.process(markdown);
+  const headings = Array.isArray(file.data.headings)
+    ? (file.data.headings as TocHeading[])
+    : [];
 
   return {
     html: String(file),

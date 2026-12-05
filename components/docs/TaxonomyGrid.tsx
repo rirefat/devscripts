@@ -48,7 +48,7 @@ export default function TaxonomyGrid({
         {docs.map((doc) => (
           <article
             key={doc.id}
-            className="group flex flex-col justify-between rounded-2xl border border-zinc-900/10 bg-white/80 p-6 shadow-sm transition hover:border-emerald-500/40 hover:shadow-md dark:border-white/10 dark:bg-lighterDark/60 dark:hover:border-emerald-400/40"
+            className="contain-card group flex flex-col justify-between rounded-2xl border border-zinc-900/10 bg-white/80 p-6 shadow-sm transition hover:border-emerald-500/40 hover:shadow-md dark:border-white/10 dark:bg-lighterDark/60 dark:hover:border-emerald-400/40"
           >
             <div>
               <div className="mb-3 flex flex-wrap items-center gap-3 text-xs text-zinc-500 dark:text-zinc-400">

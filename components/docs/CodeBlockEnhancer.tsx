@@ -13,70 +13,40 @@ export default function CodeBlockEnhancer({ html }: CodeBlockEnhancerProps) {
     const container = containerRef.current;
     if (!container) return;
 
-    const cleanups: Array<() => void> = [];
-    const preBlocks = container.querySelectorAll<HTMLPreElement>("pre");
+    const timers = new WeakMap<HTMLButtonElement, ReturnType<typeof setTimeout>>();
 
-    for (const pre of preBlocks) {
-      const codeEl = pre.querySelector("code");
-      if (!codeEl) continue;
+    const handleClick = async (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      const copyBtn = target?.closest<HTMLButtonElement>(".code-block-copy");
+      if (!copyBtn) return;
 
-      pre.classList.add("code-block-enhanced");
+      const pre = copyBtn.closest("pre");
+      const codeEl = pre?.querySelector("code");
+      const text = codeEl?.textContent ?? "";
 
-      const langClass = Array.from(codeEl.classList).find((cls) =>
-        cls.startsWith("language-")
-      );
-      const langLabel = langClass ? langClass.replace("language-", "") : "code";
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = "Copied!";
+        copyBtn.dataset.copied = "true";
+      } catch {
+        copyBtn.textContent = "Failed";
+      }
 
-      const toolbar = document.createElement("div");
-      toolbar.className = "code-block-toolbar";
+      const existing = timers.get(copyBtn);
+      if (existing) clearTimeout(existing);
 
-      const badge = document.createElement("span");
-      badge.className = "code-block-lang";
-      badge.textContent = langLabel;
-
-      const copyBtn = document.createElement("button");
-      copyBtn.type = "button";
-      copyBtn.className = "code-block-copy";
-      copyBtn.textContent = "Copy";
-      copyBtn.setAttribute("aria-label", `Copy ${langLabel} code`);
-
-      let resetTimer: ReturnType<typeof setTimeout> | null = null;
-
-      const handleCopy = async () => {
-        const text = codeEl.textContent ?? "";
-        try {
-          await navigator.clipboard.writeText(text);
-          copyBtn.textContent = "Copied!";
-          copyBtn.dataset.copied = "true";
-        } catch {
-          copyBtn.textContent = "Failed";
-        }
-
-        if (resetTimer) clearTimeout(resetTimer);
-        resetTimer = setTimeout(() => {
+      timers.set(
+        copyBtn,
+        setTimeout(() => {
           copyBtn.textContent = "Copy";
           delete copyBtn.dataset.copied;
-        }, 1800);
-      };
-
-      copyBtn.addEventListener("click", handleCopy);
-      toolbar.appendChild(badge);
-      toolbar.appendChild(copyBtn);
-      pre.prepend(toolbar);
-
-      cleanups.push(() => {
-        if (resetTimer) clearTimeout(resetTimer);
-        copyBtn.removeEventListener("click", handleCopy);
-        toolbar.remove();
-      });
-    }
-
-    return () => {
-      for (const cleanup of cleanups) {
-        cleanup();
-      }
+        }, 1800)
+      );
     };
-  }, [html]);
+
+    container.addEventListener("click", handleClick);
+    return () => container.removeEventListener("click", handleClick);
+  }, []);
 
   return (
     <div

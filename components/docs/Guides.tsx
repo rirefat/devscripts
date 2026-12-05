@@ -18,7 +18,7 @@ export default function Guides() {
   }
 
   return (
-    <section className="mx-auto my-16 max-w-6xl px-2 sm:px-4 lg:px-8">
+    <section className="defer-below-fold mx-auto my-16 max-w-6xl px-2 sm:px-4 lg:px-8">
       <h2
         id="guides"
         className="scroll-mt-24 text-lg font-semibold text-zinc-900 dark:text-white"

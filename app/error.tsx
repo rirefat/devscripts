@@ -17,7 +17,13 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
         {error?.message || "An unexpected error occurred while rendering this page."}
       </p>
 
-      <Image src="/warning.svg" width={240} height={240} alt="Warning" />
+      <Image
+        src="/warning.svg"
+        width={240}
+        height={240}
+        loading="lazy"
+        alt="Warning"
+      />
 
       <button
         type="button"

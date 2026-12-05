@@ -11,6 +11,7 @@ import type {
   NavItem,
   NavSection,
   SearchDocument,
+  SidebarSection,
 } from "@/types/docs";
 import { parseDocFrontmatter, VALID_DOC_ID_REGEX } from "./schema";
 import {
@@ -34,6 +35,9 @@ interface ContentIndex {
 }
 
 let prodCache: ContentIndex | null = null;
+const prodDocDetailCache = new Map<string, DocDetail>();
+let prodNavSectionsCache: NavSection[] | null = null;
+let prodSearchIndexCache: SearchDocument[] | null = null;
 
 function walkMarkdownFiles(dir: string, baseDir = dir): string[] {
   if (!fs.existsSync(dir)) return [];
@@ -169,16 +173,27 @@ export const getDocSummaryById = cache((id: string): DocSummary | null => {
 export const getDocById = cache(async (id: string): Promise<DocDetail | null> => {
   if (!id || !VALID_DOC_ID_REGEX.test(id)) return null;
 
+  if (process.env.NODE_ENV === "production") {
+    const cached = prodDocDetailCache.get(id);
+    if (cached) return cached;
+  }
+
   const record = getContentIndex().byId.get(id);
   if (!record) return null;
 
   const { html, headings } = await renderMarkdown(record.rawContent);
 
-  return {
+  const detail: DocDetail = {
     ...record.summary,
     contentHTML: html,
     headings,
   };
+
+  if (process.env.NODE_ENV === "production") {
+    prodDocDetailCache.set(id, detail);
+  }
+
+  return detail;
 });
 
 export const getNavTree = cache((): NavItem[] => {
@@ -228,6 +243,10 @@ export const getNavTree = cache((): NavItem[] => {
 });
 
 export const getNavSections = cache((): NavSection[] => {
+  if (process.env.NODE_ENV === "production" && prodNavSectionsCache) {
+    return prodNavSectionsCache;
+  }
+
   const roots = getNavTree();
   const grouped = new Map<string, NavItem[]>();
 
@@ -241,7 +260,7 @@ export const getNavSections = cache((): NavSection[] => {
     SIDEBAR_SECTION_ORDER.map((name, idx) => [name.toLowerCase(), idx])
   );
 
-  return Array.from(grouped.entries())
+  const sections = Array.from(grouped.entries())
     .map(([title, items]) => ({
       title,
       items: items.sort(
@@ -254,6 +273,28 @@ export const getNavSections = cache((): NavSection[] => {
       if (rankA !== rankB) return rankA - rankB;
       return a.title.localeCompare(b.title);
     });
+
+  if (process.env.NODE_ENV === "production") {
+    prodNavSectionsCache = sections;
+  }
+
+  return sections;
+});
+
+export const getSidebarSections = cache((): SidebarSection[] => {
+  return getNavSections().map((section) => ({
+    title: section.title,
+    items: section.items.map((item) => ({
+      id: item.id,
+      title: item.title,
+      href: item.href,
+      children: item.children.map((child) => ({
+        id: child.id,
+        title: child.title,
+        href: child.href,
+      })),
+    })),
+  }));
 });
 
 export const getOrderedDocList = cache((): DocPaginationLink[] => {
@@ -297,9 +338,13 @@ export const getDocPagination = cache((id: string): DocPaginationLinks => {
 });
 
 export const getSearchIndex = cache((): SearchDocument[] => {
+  if (process.env.NODE_ENV === "production" && prodSearchIndexCache) {
+    return prodSearchIndexCache;
+  }
+
   const { records, byId } = getContentIndex();
 
-  return records.map((record) => {
+  const index = records.map((record) => {
     const parentTitle = record.summary.parent
       ? byId.get(record.summary.parent)?.summary.title ?? null
       : null;
@@ -316,6 +361,12 @@ export const getSearchIndex = cache((): SearchDocument[] => {
       headings: record.headingTexts,
     };
   });
+
+  if (process.env.NODE_ENV === "production") {
+    prodSearchIndexCache = index;
+  }
+
+  return index;
 });
 
 export const getDocStats = cache(() => {

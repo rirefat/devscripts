@@ -51,7 +51,9 @@ export default function HomePage() {
             alt={`${siteConfig.name} developer documentation preview`}
             width={1600}
             height={1280}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 600px, 630px"
             priority
+            fetchPriority="high"
             className="aspect-[853/682] w-full max-w-[630px] rounded-2xl bg-slate-200 shadow-xl shadow-black/5 ring-1 ring-slate-900/5 dark:bg-slate-800 dark:ring-white/10"
           />
         </div>
