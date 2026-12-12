@@ -2,8 +2,24 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { FiChevronDown } from "react-icons/fi";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  FiBookOpen,
+  FiChevronDown,
+  FiChevronRight,
+  FiCompass,
+  FiCpu,
+  FiFolder,
+  FiLayers,
+  FiLayout,
+  FiMaximize2,
+  FiMinimize2,
+  FiSearch,
+  FiServer,
+  FiTool,
+  FiUsers,
+  FiX,
+} from "react-icons/fi";
 import { siteConfig } from "@/config/site";
 import type { SidebarSection } from "@/types/docs";
 
@@ -13,20 +29,123 @@ interface SidebarProps {
   setShowDropdown: (open: boolean) => void;
 }
 
+interface SectionTheme {
+  icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
+  badgeClass: string;
+}
+
+const SECTION_THEMES: Record<string, SectionTheme> = {
+  "getting started": {
+    icon: FiCompass,
+    badgeClass:
+      "bg-emerald-500/12 text-emerald-600 ring-emerald-500/20 dark:bg-emerald-400/15 dark:text-emerald-300 dark:ring-emerald-400/25",
+  },
+  frontend: {
+    icon: FiLayout,
+    badgeClass:
+      "bg-sky-500/12 text-sky-600 ring-sky-500/20 dark:bg-sky-400/15 dark:text-sky-300 dark:ring-sky-400/25",
+  },
+  backend: {
+    icon: FiServer,
+    badgeClass:
+      "bg-amber-500/12 text-amber-600 ring-amber-500/20 dark:bg-amber-400/15 dark:text-amber-300 dark:ring-amber-400/25",
+  },
+  ai: {
+    icon: FiCpu,
+    badgeClass:
+      "bg-violet-500/12 text-violet-600 ring-violet-500/20 dark:bg-violet-400/15 dark:text-violet-300 dark:ring-violet-400/25",
+  },
+  "tools & resources": {
+    icon: FiTool,
+    badgeClass:
+      "bg-teal-500/12 text-teal-600 ring-teal-500/20 dark:bg-teal-400/15 dark:text-teal-300 dark:ring-teal-400/25",
+  },
+  community: {
+    icon: FiUsers,
+    badgeClass:
+      "bg-rose-500/12 text-rose-600 ring-rose-500/20 dark:bg-rose-400/15 dark:text-rose-300 dark:ring-rose-400/25",
+  },
+};
+
+const DEFAULT_SECTION_THEME: SectionTheme = {
+  icon: FiFolder,
+  badgeClass:
+    "bg-zinc-500/10 text-zinc-600 ring-zinc-500/20 dark:bg-zinc-400/10 dark:text-zinc-300 dark:ring-zinc-400/20",
+};
+
+function getSectionTheme(title: string): SectionTheme {
+  return SECTION_THEMES[title.trim().toLowerCase()] ?? DEFAULT_SECTION_THEME;
+}
+
 export default function Sidebar({
   sections,
   showDropdown,
   setShowDropdown,
 }: SidebarProps) {
   const pathName = usePathname();
+  const desktopScrollRef = useRef<HTMLDivElement>(null);
+
+  const [filterQuery, setFilterQuery] = useState("");
   const [collapsedSections, setCollapsedSections] = useState<
     Record<string, boolean>
   >({});
+  const [expandedParents, setExpandedParents] = useState<
+    Record<string, boolean>
+  >({});
 
+  // Total published docs count across all sections
+  const totalArticleCount = useMemo(
+    () =>
+      sections.reduce(
+        (total, section) =>
+          total +
+          section.items.reduce((sum, item) => sum + 1 + item.children.length, 0),
+        0
+      ),
+    [sections]
+  );
+
+  // Close mobile drawer on route change
   useEffect(() => {
     setShowDropdown(false);
   }, [pathName, setShowDropdown]);
 
+  // Auto-expand the section and parent track containing the active route
+  useEffect(() => {
+    for (const section of sections) {
+      for (const item of section.items) {
+        const matchesRoot = item.href === pathName;
+        const matchesChild = item.children.some(
+          (child) => child.href === pathName
+        );
+        if (matchesRoot || matchesChild) {
+          setCollapsedSections((prev) =>
+            prev[section.title] ? { ...prev, [section.title]: false } : prev
+          );
+          if (item.children.length > 0) {
+            setExpandedParents((prev) =>
+              prev[item.id] ? prev : { ...prev, [item.id]: true }
+            );
+          }
+          break;
+        }
+      }
+    }
+  }, [pathName, sections]);
+
+  // Gently bring active link into view on desktop when navigating directly
+  useEffect(() => {
+    const container = desktopScrollRef.current;
+    if (!container) return;
+    const activeEl = container.querySelector<HTMLElement>(
+      'a[aria-current="page"]'
+    );
+    if (activeEl) {
+      activeEl.scrollIntoView({ block: "nearest" });
+    }
+  }, [pathName]);
+
+  // Escape key closes mobile drawer
   useEffect(() => {
     if (!showDropdown) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -38,8 +157,60 @@ export default function Sidebar({
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [showDropdown, setShowDropdown]);
 
-  const isActive = (href: string) => pathName === href;
-  const closeDropdown = () => setShowDropdown(false);
+  const normalizedFilter = filterQuery.trim().toLowerCase();
+
+  const filteredSections = useMemo(() => {
+    if (!normalizedFilter) return sections;
+
+    return sections
+      .map((section) => {
+        const sectionTitleMatch = section.title
+          .toLowerCase()
+          .includes(normalizedFilter);
+
+        const matchingItems = section.items
+          .map((item) => {
+            const rootMatch =
+              sectionTitleMatch ||
+              item.title.toLowerCase().includes(normalizedFilter);
+            const matchingChildren = item.children.filter((child) =>
+              child.title.toLowerCase().includes(normalizedFilter)
+            );
+
+            if (rootMatch) {
+              return item;
+            }
+            if (matchingChildren.length > 0) {
+              return { ...item, children: matchingChildren };
+            }
+            return null;
+          })
+          .filter((item): item is NonNullable<typeof item> => item !== null);
+
+        if (matchingItems.length === 0) return null;
+        return { ...section, items: matchingItems };
+      })
+      .filter((section): section is SidebarSection => section !== null);
+  }, [sections, normalizedFilter]);
+
+  const allCollapsed = useMemo(
+    () =>
+      sections.length > 0 &&
+      sections.every((section) => Boolean(collapsedSections[section.title])),
+    [sections, collapsedSections]
+  );
+
+  const toggleAllSections = () => {
+    if (allCollapsed) {
+      setCollapsedSections({});
+    } else {
+      const next: Record<string, boolean> = {};
+      for (const section of sections) {
+        next[section.title] = true;
+      }
+      setCollapsedSections(next);
+    }
+  };
 
   const toggleSection = (title: string) => {
     setCollapsedSections((prev) => ({
@@ -48,152 +219,321 @@ export default function Sidebar({
     }));
   };
 
-  const renderSectionList = () => (
-    <div className="min-w-0 space-y-6">
-      {sections.map((section) => {
-        const isCollapsed = Boolean(collapsedSections[section.title]);
-        const articleCount = section.items.reduce(
-          (sum, item) => sum + 1 + item.children.length,
-          0
-        );
+  const toggleParent = (parentId: string) => {
+    setExpandedParents((prev) => ({
+      ...prev,
+      [parentId]: !prev[parentId],
+    }));
+  };
 
-        return (
-          <section key={section.title} className="min-w-0">
-            <button
-              type="button"
-              onClick={() => toggleSection(section.title)}
-              aria-expanded={!isCollapsed}
-              className="group mb-2 flex w-full min-w-0 items-center justify-between gap-2 rounded-md px-2 py-1 text-left transition hover:bg-zinc-900/5 dark:hover:bg-white/5"
-            >
-              <span className="min-w-0 truncate text-xs font-semibold uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
-                {section.title}
-              </span>
-              <span className="flex shrink-0 items-center gap-1.5 text-2xs text-zinc-400 dark:text-zinc-500">
-                <span>{articleCount}</span>
-                <FiChevronDown
-                  aria-hidden="true"
-                  className={`h-3.5 w-3.5 transition-transform duration-150 ${
-                    isCollapsed ? "-rotate-90" : "rotate-0"
-                  }`}
-                />
-              </span>
-            </button>
+  const isActive = (href: string) => pathName === href;
+  const closeDropdown = () => setShowDropdown(false);
 
-            {!isCollapsed && (
-              <div className="relative min-w-0 pl-2">
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-y-0 left-2 w-px bg-zinc-900/10 dark:bg-white/10"
-                />
-                <ul role="list" className="min-w-0 space-y-0.5">
-                  {section.items.map((rootNode) => {
-                    const rootActive = isActive(rootNode.href);
-                    const hasActiveChild = rootNode.children.some((child) =>
-                      isActive(child.href)
-                    );
+  const renderFilterToolbar = () => (
+    <div className="mb-4 flex items-center gap-1.5">
+      <div className="relative min-w-0 flex-1">
+        <FiSearch
+          aria-hidden="true"
+          className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400"
+        />
+        <input
+          type="text"
+          value={filterQuery}
+          onChange={(e) => setFilterQuery(e.target.value)}
+          placeholder="Filter topics..."
+          aria-label="Filter sidebar topics"
+          className="h-8 w-full min-w-0 rounded-lg border border-zinc-900/10 bg-zinc-50/80 pl-8 pr-7 text-xs text-zinc-800 placeholder:text-zinc-400 transition focus:border-emerald-500/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/15 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-emerald-400/50 dark:focus:bg-white/[0.07]"
+        />
+        {filterQuery && (
+          <button
+            type="button"
+            onClick={() => setFilterQuery("")}
+            aria-label="Clear topic filter"
+            className="absolute right-1.5 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded text-zinc-400 hover:bg-zinc-200/70 hover:text-zinc-700 dark:hover:bg-white/10 dark:hover:text-zinc-200"
+          >
+            <FiX className="h-3 w-3" aria-hidden="true" />
+          </button>
+        )}
+      </div>
 
-                    return (
-                      <li key={rootNode.id} className="relative min-w-0">
-                        {rootActive && (
-                          <div
-                            aria-hidden="true"
-                            className="absolute left-0 top-1.5 h-5 w-0.5 rounded-full bg-emerald-500"
-                          />
-                        )}
-                        <Link
-                          aria-current={rootActive ? "page" : undefined}
-                          onClick={closeDropdown}
-                          href={rootNode.href}
-                          title={rootNode.title}
-                          className={`flex min-w-0 items-center justify-between gap-2 rounded-r-md py-2 pl-4 pr-2 text-sm transition lg:py-1.5 ${
-                            rootActive
-                              ? "bg-emerald-500/10 font-semibold text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-400"
-                              : hasActiveChild
-                                ? "font-medium text-zinc-950 dark:text-white"
-                                : "text-zinc-700 hover:bg-zinc-900/5 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/5 dark:hover:text-white"
-                          }`}
-                        >
-                          <span className="min-w-0 flex-1 truncate">
-                            {rootNode.title}
-                          </span>
-                          {rootNode.children.length > 0 && (
-                            <span className="shrink-0 rounded-full bg-zinc-900/5 px-1.5 py-0.5 text-2xs text-zinc-500 dark:bg-white/10 dark:text-zinc-400">
-                              {rootNode.children.length}
-                            </span>
-                          )}
-                        </Link>
+      <button
+        type="button"
+        onClick={toggleAllSections}
+        title={allCollapsed ? "Expand all sections" : "Collapse all sections"}
+        aria-label={
+          allCollapsed ? "Expand all sections" : "Collapse all sections"
+        }
+        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-900/10 bg-zinc-50/80 text-zinc-500 transition hover:border-zinc-900/20 hover:bg-zinc-100 hover:text-zinc-800 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-zinc-100"
+      >
+        {allCollapsed ? (
+          <FiMaximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+        ) : (
+          <FiMinimize2 className="h-3.5 w-3.5" aria-hidden="true" />
+        )}
+      </button>
+    </div>
+  );
 
-                        {rootNode.children.length > 0 && (
-                          <ul role="list" className="mt-0.5 min-w-0 space-y-0.5">
-                            {rootNode.children.map((subRoot) => {
-                              const subActive = isActive(subRoot.href);
+  const renderSectionList = () => {
+    if (filteredSections.length === 0) {
+      return (
+        <div className="rounded-xl border border-dashed border-zinc-900/15 px-4 py-8 text-center dark:border-white/15">
+          <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+            No topics match &ldquo;{filterQuery.trim()}&rdquo;
+          </p>
+          <button
+            type="button"
+            onClick={() => setFilterQuery("")}
+            className="mt-2 text-xs font-semibold text-emerald-600 hover:underline dark:text-emerald-400"
+          >
+            Reset filter
+          </button>
+        </div>
+      );
+    }
 
-                              return (
-                                <li
-                                  key={subRoot.id}
-                                  className="relative min-w-0"
+    return (
+      <div className="min-w-0 space-y-4">
+        {filteredSections.map((section) => {
+          const isCollapsed =
+            !normalizedFilter && Boolean(collapsedSections[section.title]);
+          const articleCount = section.items.reduce(
+            (sum, item) => sum + 1 + item.children.length,
+            0
+          );
+          const theme = getSectionTheme(section.title);
+          const SectionIcon = theme.icon;
+
+          const hasActiveInSection = section.items.some(
+            (item) =>
+              isActive(item.href) ||
+              item.children.some((child) => isActive(child.href))
+          );
+
+          return (
+            <section key={section.title} className="min-w-0">
+              <button
+                type="button"
+                onClick={() => toggleSection(section.title)}
+                aria-expanded={!isCollapsed}
+                className={`group flex w-full min-w-0 items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left transition ${
+                  hasActiveInSection
+                    ? "bg-zinc-900/[0.04] dark:bg-white/[0.05]"
+                    : "hover:bg-zinc-900/[0.04] dark:hover:bg-white/[0.04]"
+                }`}
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <span
+                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ring-1 ring-inset ${theme.badgeClass}`}
+                  >
+                    <SectionIcon className="h-3.5 w-3.5" aria-hidden={true} />
+                  </span>
+                  <span className="min-w-0 truncate text-xs font-semibold tracking-wide text-zinc-900 dark:text-zinc-100">
+                    {section.title}
+                  </span>
+                </span>
+
+                <span className="flex shrink-0 items-center gap-1.5">
+                  <span className="rounded-full bg-zinc-900/5 px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-zinc-500 dark:bg-white/10 dark:text-zinc-400">
+                    {articleCount}
+                  </span>
+                  <FiChevronDown
+                    aria-hidden="true"
+                    className={`h-3.5 w-3.5 text-zinc-400 transition-transform duration-200 ${
+                      isCollapsed ? "-rotate-90" : "rotate-0"
+                    }`}
+                  />
+                </span>
+              </button>
+
+              <div
+                className={`sidebar-accordion ${
+                  isCollapsed ? "is-collapsed" : "is-open"
+                }`}
+              >
+                <div className="min-w-0 overflow-hidden">
+                  <div className="relative mt-1.5 min-w-0 pl-3">
+                    <div
+                      aria-hidden="true"
+                      className="absolute bottom-1 left-3 top-1 w-px bg-gradient-to-b from-zinc-900/15 via-zinc-900/10 to-transparent dark:from-white/15 dark:via-white/10"
+                    />
+                    <ul role="list" className="min-w-0 space-y-0.5">
+                      {section.items.map((rootNode) => {
+                        const rootActive = isActive(rootNode.href);
+                        const hasChildren = rootNode.children.length > 0;
+                        const hasActiveChild = rootNode.children.some((child) =>
+                          isActive(child.href)
+                        );
+                        const isParentExpanded =
+                          Boolean(normalizedFilter) ||
+                          rootActive ||
+                          hasActiveChild ||
+                          Boolean(expandedParents[rootNode.id]);
+
+                        return (
+                          <li key={rootNode.id} className="relative min-w-0">
+                            {rootActive && (
+                              <span
+                                aria-hidden="true"
+                                className="absolute -left-[0.5px] top-1.5 h-5 w-[2.5px] rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.65)]"
+                              />
+                            )}
+
+                            <div className="flex min-w-0 items-center gap-0.5">
+                              <Link
+                                aria-current={rootActive ? "page" : undefined}
+                                onClick={closeDropdown}
+                                href={rootNode.href}
+                                title={rootNode.title}
+                                className={`flex min-w-0 flex-1 items-center gap-2 rounded-lg py-2 pl-3 pr-2 text-[13px] leading-5 transition lg:py-1.5 ${
+                                  rootActive
+                                    ? "bg-gradient-to-r from-emerald-500/15 via-emerald-500/8 to-transparent font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-500/20 dark:from-emerald-400/15 dark:via-emerald-400/8 dark:text-emerald-300 dark:ring-emerald-400/25"
+                                    : hasActiveChild
+                                      ? "font-medium text-zinc-950 hover:bg-zinc-900/[0.04] dark:text-white dark:hover:bg-white/[0.04]"
+                                      : "text-zinc-700 hover:bg-zinc-900/[0.04] hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/[0.04] dark:hover:text-white"
+                                }`}
+                              >
+                                <span className="min-w-0 flex-1 truncate">
+                                  {rootNode.title}
+                                </span>
+                                {hasChildren && (
+                                  <span className="shrink-0 text-[10px] font-medium tabular-nums text-zinc-400 dark:text-zinc-500">
+                                    {rootNode.children.length}
+                                  </span>
+                                )}
+                              </Link>
+
+                              {hasChildren && (
+                                <button
+                                  type="button"
+                                  onClick={() => toggleParent(rootNode.id)}
+                                  aria-expanded={isParentExpanded}
+                                  aria-label={`${
+                                    isParentExpanded ? "Collapse" : "Expand"
+                                  } ${rootNode.title} guides`}
+                                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-zinc-400 transition hover:bg-zinc-900/5 hover:text-zinc-700 dark:text-zinc-500 dark:hover:bg-white/10 dark:hover:text-zinc-200"
                                 >
-                                  {subActive && (
-                                    <div
-                                      aria-hidden="true"
-                                      className="absolute left-0 top-1.5 h-5 w-0.5 rounded-full bg-emerald-500"
-                                    />
-                                  )}
-                                  <Link
-                                    aria-current={
-                                      subActive ? "page" : undefined
-                                    }
-                                    onClick={closeDropdown}
-                                    href={subRoot.href}
-                                    title={subRoot.title}
-                                    className={`flex min-w-0 items-start gap-2 rounded-r-md py-1.5 pl-6 pr-2 text-xs leading-5 transition lg:py-1 ${
-                                      subActive
-                                        ? "bg-emerald-500/10 font-semibold text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-400"
-                                        : "text-zinc-600 hover:bg-zinc-900/5 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/5 dark:hover:text-white"
+                                  <FiChevronRight
+                                    aria-hidden="true"
+                                    className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                                      isParentExpanded ? "rotate-90" : "rotate-0"
                                     }`}
+                                  />
+                                </button>
+                              )}
+                            </div>
+
+                            {hasChildren && (
+                              <div
+                                className={`sidebar-accordion ${
+                                  isParentExpanded ? "is-open" : "is-collapsed"
+                                }`}
+                              >
+                                <div className="min-w-0 overflow-hidden">
+                                  <ul
+                                    role="list"
+                                    className="relative ml-3 mt-1 min-w-0 space-y-0.5 border-l border-zinc-900/10 pl-2.5 dark:border-white/10"
                                   >
-                                    <span
-                                      aria-hidden="true"
-                                      className="mt-2 h-1 w-1 shrink-0 rounded-full bg-current opacity-60"
-                                    />
-                                    <span className="min-w-0 flex-1 break-words">
-                                      {subRoot.title}
-                                    </span>
-                                  </Link>
-                                </li>
-                              );
-                            })}
-                          </ul>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
+                                    {rootNode.children.map((subRoot) => {
+                                      const subActive = isActive(subRoot.href);
+
+                                      return (
+                                        <li
+                                          key={subRoot.id}
+                                          className="relative min-w-0"
+                                        >
+                                          {subActive && (
+                                            <span
+                                              aria-hidden="true"
+                                              className="absolute -left-[11px] top-1.5 h-4 w-[2.5px] rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.65)]"
+                                            />
+                                          )}
+                                          <Link
+                                            aria-current={
+                                              subActive ? "page" : undefined
+                                            }
+                                            onClick={closeDropdown}
+                                            href={subRoot.href}
+                                            title={subRoot.title}
+                                            className={`flex min-w-0 items-start gap-2 rounded-lg px-2.5 py-1.5 text-xs leading-5 transition lg:py-1 ${
+                                              subActive
+                                                ? "bg-gradient-to-r from-emerald-500/15 via-emerald-500/8 to-transparent font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-500/20 dark:from-emerald-400/15 dark:via-emerald-400/8 dark:text-emerald-300 dark:ring-emerald-400/25"
+                                                : "text-zinc-600 hover:bg-zinc-900/[0.04] hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/[0.04] dark:hover:text-white"
+                                            }`}
+                                          >
+                                            <span className="min-w-0 flex-1 break-words">
+                                              {subRoot.title}
+                                            </span>
+                                          </Link>
+                                        </li>
+                                      );
+                                    })}
+                                  </ul>
+                                </div>
+                              </div>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </div>
               </div>
-            )}
-          </section>
-        );
-      })}
+            </section>
+          );
+        })}
+      </div>
+    );
+  };
+
+  const renderSidebarFooter = () => (
+    <div className="shrink-0 border-t border-zinc-900/10 bg-white/80 px-4 py-3 backdrop-blur-md dark:border-white/10 dark:bg-dark/80">
+      <div className="flex items-center justify-between gap-2">
+        <Link
+          href="/docs"
+          onClick={closeDropdown}
+          className="inline-flex min-w-0 items-center gap-1.5 text-xs font-medium text-zinc-600 transition hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400"
+        >
+          <FiBookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span className="truncate">{totalArticleCount} Guides</span>
+        </Link>
+        <Link
+          href="/docs/contribution-guidelines"
+          onClick={closeDropdown}
+          className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 ring-1 ring-inset ring-emerald-500/20 transition hover:bg-emerald-500/15 dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/25"
+        >
+          <FiLayers className="h-3 w-3" aria-hidden="true" />
+          <span>Contribute</span>
+        </Link>
+      </div>
     </div>
   );
 
   return (
     <>
-      {/* Desktop Fixed Sidepanel (strictly vertical scroll only, zero horizontal scrollbar) */}
+      {/* Desktop Fixed Modern Sidepanel */}
       <aside
         aria-label="Documentation sidebar"
-        className="sidebar-scroller fixed bottom-0 left-0 top-14 z-30 hidden w-72 overflow-y-auto overflow-x-hidden border-r border-zinc-900/10 bg-white/75 px-4 pb-10 pt-6 backdrop-blur-sm dark:border-white/10 dark:bg-dark/75 lg:block xl:w-80 xl:px-5"
+        className="fixed bottom-0 left-0 top-14 z-30 hidden w-72 flex-col overflow-hidden border-r border-zinc-900/10 bg-white/75 backdrop-blur-md dark:border-white/10 dark:bg-dark/75 lg:flex xl:w-80"
       >
-        <nav aria-label="Documentation" className="min-w-0">
-          {renderSectionList()}
-        </nav>
+        <div
+          ref={desktopScrollRef}
+          className="sidebar-scroller sidebar-fade-mask min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-3.5 pb-6 pt-4 xl:px-4"
+        >
+          {renderFilterToolbar()}
+          <nav aria-label="Documentation" className="min-w-0">
+            {renderSectionList()}
+          </nav>
+        </div>
+
+        {renderSidebarFooter()}
       </aside>
 
       {/* Mobile Slide-Over Navigation Drawer */}
       {showDropdown && (
         <div className="lg:hidden">
           <div
-            className="fixed inset-0 top-14 z-40 bg-zinc-950/35 backdrop-blur-sm dark:bg-black/55"
+            className="fixed inset-0 top-14 z-40 bg-zinc-950/40 backdrop-blur-sm dark:bg-black/60"
             aria-hidden="true"
             onClick={closeDropdown}
           />
@@ -201,48 +541,53 @@ export default function Sidebar({
           <aside
             id="mobile-sidebar"
             aria-label="Mobile navigation"
-            className="sidebar-scroller fixed bottom-0 left-0 top-14 z-50 w-72 max-w-[85dvw] overflow-y-auto overflow-x-hidden border-r border-zinc-900/10 bg-white px-4 pb-12 pt-5 shadow-2xl dark:border-white/10 dark:bg-lighterDark"
+            className="fixed bottom-0 left-0 top-14 z-50 flex w-80 max-w-[88dvw] flex-col overflow-hidden border-r border-zinc-900/10 bg-white shadow-2xl dark:border-white/10 dark:bg-lighterDark"
           >
-            {/* Mobile Main Menu */}
-            <nav
-              aria-label="Mobile primary menu"
-              className="mb-6 border-b border-zinc-900/10 pb-5 dark:border-white/10"
-            >
-              <p className="mb-2 px-2 text-2xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                Menu
-              </p>
-              <ul role="list" className="space-y-1">
-                {siteConfig.mainNav.map((item) => {
-                  const active =
-                    item.href === "/"
-                      ? pathName === "/"
-                      : pathName === item.href ||
-                        (item.href === "/docs" && pathName === "/docs");
+            <div className="sidebar-scroller min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-4 pb-6 pt-4">
+              {/* Compact Mobile Primary Menu Grid */}
+              <nav
+                aria-label="Mobile primary menu"
+                className="mb-5 border-b border-zinc-900/10 pb-4 dark:border-white/10"
+              >
+                <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  Quick Navigation
+                </p>
+                <ul role="list" className="grid grid-cols-2 gap-1.5">
+                  {siteConfig.mainNav.map((item) => {
+                    const active =
+                      item.href === "/"
+                        ? pathName === "/"
+                        : pathName === item.href ||
+                          (item.href === "/docs" && pathName === "/docs");
 
-                  return (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        aria-current={active ? "page" : undefined}
-                        onClick={closeDropdown}
-                        className={`block rounded-md px-2.5 py-2 text-sm transition ${
-                          active
-                            ? "bg-emerald-500/10 font-semibold text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-400"
-                            : "text-zinc-700 hover:bg-zinc-900/5 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/5 dark:hover:text-white"
-                        }`}
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
+                    return (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          aria-current={active ? "page" : undefined}
+                          onClick={closeDropdown}
+                          className={`block truncate rounded-lg px-2.5 py-2 text-center text-xs font-medium transition ${
+                            active
+                              ? "bg-emerald-500/12 font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-500/25 dark:bg-emerald-400/15 dark:text-emerald-300"
+                              : "bg-zinc-900/[0.03] text-zinc-700 hover:bg-zinc-900/[0.07] dark:bg-white/[0.04] dark:text-zinc-300 dark:hover:bg-white/[0.08]"
+                          }`}
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
 
-            {/* Mobile Categorized Documentation List */}
-            <nav aria-label="Mobile documentation" className="min-w-0">
-              {renderSectionList()}
-            </nav>
+              {/* Filter & Categorized Documentation Tree */}
+              {renderFilterToolbar()}
+              <nav aria-label="Mobile documentation" className="min-w-0">
+                {renderSectionList()}
+              </nav>
+            </div>
+
+            {renderSidebarFooter()}
           </aside>
         </div>
       )}

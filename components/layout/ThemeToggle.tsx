@@ -121,7 +121,7 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={handleToggle}
-      className="theme-toggle-btn relative flex h-9 w-9 items-center justify-center rounded-lg text-zinc-700 transition-colors duration-300 hover:bg-zinc-900/5 hover:text-zinc-950 active:scale-95 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white lg:h-8 lg:w-8"
+      className="theme-toggle-btn relative flex h-8 w-8 items-center justify-center rounded-full text-zinc-700 transition-colors duration-300 hover:bg-white hover:text-zinc-950 hover:shadow-sm active:scale-95 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white"
     >
       {/* Sun icon (visible in dark mode -> switches to light) */}
       <svg

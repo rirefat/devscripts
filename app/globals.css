@@ -209,10 +209,97 @@ html.theme-switching *::after {
   flex-wrap: balance;
 }
 
-/* Sidebar & nested scroller stability */
+/* Sidebar minimal reveal-on-hover scrollbar & scroll stability */
 .sidebar-scroller {
+  --sidebar-thumb: transparent;
+  --sidebar-track: transparent;
   scrollbar-gutter: stable;
   overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sidebar-thumb) var(--sidebar-track);
+}
+
+.sidebar-scroller:hover,
+.sidebar-scroller:focus-within {
+  --sidebar-thumb: rgb(16 185 129 / 0.35);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"])
+  .sidebar-scroller:hover,
+:root:has(> head > meta[name="color-scheme"][content="dark"])
+  .sidebar-scroller:focus-within {
+  --sidebar-thumb: rgb(52 211 153 / 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
+    .sidebar-scroller:hover,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
+    .sidebar-scroller:focus-within {
+    --sidebar-thumb: rgb(52 211 153 / 0.35);
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  .sidebar-scroller {
+    scrollbar-width: auto;
+  }
+
+  .sidebar-scroller::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  .sidebar-scroller::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .sidebar-scroller::-webkit-scrollbar-thumb {
+    background: var(--sidebar-thumb);
+    border-radius: 9999px;
+  }
+
+  .sidebar-scroller::-webkit-scrollbar-thumb:hover {
+    background: rgb(16 185 129 / 0.65);
+  }
+}
+
+/* Soft top/bottom fade mask inside sidebar scroll container */
+.sidebar-fade-mask {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 14px,
+    #000 calc(100% - 20px),
+    transparent 100%
+  );
+}
+
+/* Smooth CSS grid accordion for sidebar sections and nested tracks */
+.sidebar-accordion {
+  display: grid;
+}
+
+.sidebar-accordion.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+.sidebar-accordion.is-collapsed {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar-accordion {
+    transition:
+      grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 180ms ease,
+      visibility 240ms;
+    transition-behavior: allow-discrete;
+  }
 }
 
 /* Offset heading anchor jumps below the fixed header */
