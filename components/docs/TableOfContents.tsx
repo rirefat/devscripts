@@ -92,13 +92,13 @@ export default function TableOfContents({
 
   if (variant === "inline") {
     return (
-      <div className="not-prose mb-8 rounded-xl border border-zinc-900/10 bg-zinc-50/80 dark:border-white/10 dark:bg-lighterDark/60 xl:hidden">
+      <div className="not-prose sticky top-[3.75rem] z-20 mb-8 rounded-xl border border-zinc-900/10 bg-white/90 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-lighterDark/90 xl:hidden">
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-controls={panelId}
-          className="flex w-full items-center justify-between gap-2 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-zinc-900 dark:text-white"
+          className="flex w-full items-center justify-between gap-2 px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-zinc-900 dark:text-white"
         >
           <span className="inline-flex items-center gap-2">
             <FiList
@@ -122,7 +122,7 @@ export default function TableOfContents({
           <nav
             id={panelId}
             aria-label="On this page"
-            className="border-t border-zinc-900/10 px-4 py-3 dark:border-white/10"
+            className="sidebar-scroller max-h-[50dvh] overflow-y-auto overflow-x-hidden border-t border-zinc-900/10 px-4 py-3 dark:border-white/10"
           >
             <ul className="space-y-1 text-sm">
               {headings.map((heading) => (
@@ -147,7 +147,7 @@ export default function TableOfContents({
 
   return (
     <aside className="hidden xl:block xl:w-56 xl:shrink-0 2xl:w-64">
-      <div className="sidebar-scroller sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto overflow-x-hidden pl-2">
+      <div className="sidebar-scroller sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto overflow-x-hidden pl-2">
         <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-zinc-900 dark:text-white">
           On This Page
         </p>

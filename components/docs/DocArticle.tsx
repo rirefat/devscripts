@@ -49,7 +49,7 @@ export default function DocArticle({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="flex items-start gap-8 xl:gap-10 2xl:gap-12">
+      <div className="flex gap-8 xl:gap-10 2xl:gap-12">
         <div className="min-w-0 flex-1 max-w-3xl">
           <Breadcrumbs items={breadcrumbs} />
 
