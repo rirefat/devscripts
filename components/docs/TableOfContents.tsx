@@ -92,13 +92,13 @@ export default function TableOfContents({
 
   if (variant === "inline") {
     return (
-      <div className="not-prose sticky top-[3.75rem] z-20 mb-8 rounded-xl border border-zinc-900/10 bg-white/90 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-lighterDark/90 xl:hidden">
+      <div className="not-prose sticky top-[calc(var(--header-height)+0.25rem)] z-20 mb-8 rounded-xl border border-zinc-900/10 bg-white/90 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-lighterDark/90 xl:hidden">
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-controls={panelId}
-          className="flex w-full items-center justify-between gap-2 px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-zinc-900 dark:text-white"
+          className="flex min-h-[44px] w-full items-center justify-between gap-2 px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-zinc-900 dark:text-white"
         >
           <span className="inline-flex items-center gap-2">
             <FiList
@@ -130,7 +130,7 @@ export default function TableOfContents({
                   <a
                     href={`#${heading.id}`}
                     onClick={() => setMobileOpen(false)}
-                    className={`block rounded-md py-1.5 text-zinc-600 transition hover:text-emerald-600 dark:text-zinc-300 dark:hover:text-emerald-400 ${
+                    className={`block break-words rounded-md py-2 text-zinc-600 transition hover:text-emerald-600 dark:text-zinc-300 dark:hover:text-emerald-400 ${
                       heading.level === 3 ? "pl-4 text-xs" : "font-medium"
                     }`}
                   >
@@ -147,7 +147,7 @@ export default function TableOfContents({
 
   return (
     <aside className="hidden xl:block xl:w-56 xl:shrink-0 2xl:w-64">
-      <div className="sidebar-scroller sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto overflow-x-hidden pl-2">
+      <div className="sidebar-scroller sticky top-[calc(var(--header-height)+1.5rem)] max-h-[calc(100dvh-var(--header-height)-2.5rem)] overflow-y-auto overflow-x-hidden pl-2">
         <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-zinc-900 dark:text-white">
           On This Page
         </p>

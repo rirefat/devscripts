@@ -3,7 +3,7 @@ export default function Loading() {
     <div
       role="status"
       aria-label="Loading content"
-      className="mx-auto max-w-4xl animate-pulse space-y-6 px-4 py-8 sm:px-6 lg:px-8"
+      className="mx-auto max-w-4xl animate-pulse space-y-6 py-6 sm:py-8"
     >
       <div className="h-4 w-36 rounded bg-zinc-200 dark:bg-zinc-800" />
       <div className="h-10 w-3/4 rounded-lg bg-zinc-200 dark:bg-zinc-800" />

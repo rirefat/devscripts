@@ -17,7 +17,10 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
           return (
-            <li key={`${item.label}-${index}`} className="flex items-center gap-1.5">
+            <li
+              key={`${item.label}-${index}`}
+              className="flex min-w-0 items-center gap-1.5"
+            >
               {index > 0 && (
                 <FiChevronRight
                   className="h-3.5 w-3.5 shrink-0 opacity-60"
@@ -27,14 +30,14 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
               {item.href && !isLast ? (
                 <Link
                   href={item.href}
-                  className="transition hover:text-zinc-900 dark:hover:text-white"
+                  className="py-0.5 transition hover:text-zinc-900 dark:hover:text-white"
                 >
                   {item.label}
                 </Link>
               ) : (
                 <span
                   aria-current={isLast ? "page" : undefined}
-                  className="font-medium text-zinc-900 dark:text-zinc-200"
+                  className="min-w-0 break-words font-medium text-zinc-900 dark:text-zinc-200"
                 >
                   {item.label}
                 </span>

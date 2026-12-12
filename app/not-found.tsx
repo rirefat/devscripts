@@ -2,8 +2,8 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="flex flex-col items-center justify-center px-4 py-12 text-center">
-      <div className="mb-8">
+    <div className="flex flex-col items-center justify-center py-10 text-center sm:py-12">
+      <div className="mb-6 sm:mb-8">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           className="h-24 w-24 text-slate-900 dark:text-emerald-400 sm:h-40 sm:w-40"
@@ -22,23 +22,23 @@ export default function NotFound() {
         </svg>
       </div>
 
-      <h1 className="mb-3 text-3xl font-extrabold text-zinc-900 dark:text-white sm:text-4xl">
+      <h1 className="mb-3 text-2xl font-extrabold text-zinc-900 dark:text-white sm:text-4xl">
         404 — Page Not Found
       </h1>
-      <p className="mb-8 max-w-md text-base text-zinc-600 dark:text-zinc-400">
+      <p className="mb-8 max-w-md text-sm text-zinc-600 dark:text-zinc-400 sm:text-base">
         The documentation page you are looking for does not exist or has moved.
       </p>
 
-      <div className="flex flex-wrap justify-center gap-3">
+      <div className="flex w-full max-w-xs flex-col justify-center gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap">
         <Link
           href="/"
-          className="inline-flex rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-700 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
+          className="inline-flex justify-center rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-700 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400 sm:py-2.5"
         >
           Back to Homepage
         </Link>
         <Link
           href="/docs"
-          className="inline-flex rounded-lg border border-zinc-900/15 px-5 py-2.5 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-100 dark:border-white/15 dark:text-white dark:hover:bg-white/10"
+          className="inline-flex justify-center rounded-lg border border-zinc-900/15 px-5 py-3 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-100 dark:border-white/15 dark:text-white dark:hover:bg-white/10 sm:py-2.5"
         >
           Browse All Docs
         </Link>

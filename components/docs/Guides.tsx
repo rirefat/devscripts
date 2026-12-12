@@ -4,7 +4,7 @@ import { siteConfig } from "@/config/site";
 
 export default function Guides() {
   return (
-    <section className="defer-below-fold mx-auto my-12 max-w-6xl sm:my-16 sm:px-2 lg:px-6">
+    <section className="defer-below-fold my-12 sm:my-16">
       <h2
         id="guides"
         className="scroll-mt-24 text-lg font-semibold text-zinc-900 dark:text-white"

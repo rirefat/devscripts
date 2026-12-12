@@ -25,7 +25,7 @@ export default function TaxonomyGrid({
   const badge = TYPE_HEADINGS[type];
 
   return (
-    <section className="mx-auto max-w-5xl sm:px-2 lg:px-6">
+    <section className="mx-auto max-w-5xl lg:px-2">
       <Breadcrumbs
         items={[
           { label: "Docs", href: "/docs" },
@@ -49,7 +49,7 @@ export default function TaxonomyGrid({
         {docs.map((doc) => (
           <article
             key={doc.id}
-            className="contain-card group flex flex-col justify-between rounded-2xl border border-zinc-900/10 bg-white/80 p-6 shadow-sm transition hover:border-emerald-500/40 hover:shadow-md dark:border-white/10 dark:bg-lighterDark/60 dark:hover:border-emerald-400/40"
+            className="contain-card group flex flex-col justify-between rounded-2xl border border-zinc-900/10 bg-white/80 p-4 shadow-sm transition hover:border-emerald-500/40 hover:shadow-md dark:border-white/10 dark:bg-lighterDark/60 dark:hover:border-emerald-400/40 sm:p-6"
           >
             <div>
               <div className="mb-3 flex flex-wrap items-center gap-3 text-xs text-zinc-500 dark:text-zinc-400">
@@ -70,7 +70,7 @@ export default function TaxonomyGrid({
                 </span>
               </div>
 
-              <h2 className="text-lg font-bold text-zinc-900 transition group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
+              <h2 className="break-words text-lg font-bold text-zinc-900 transition group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
                 <Link href={doc.href} prefetch={false}>
                   {doc.title}
                 </Link>
@@ -95,7 +95,7 @@ export default function TaxonomyGrid({
               <Link
                 href={doc.href}
                 prefetch={false}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-600 transition hover:text-emerald-500 dark:text-emerald-400 dark:hover:text-emerald-300"
+                className="inline-flex items-center gap-1.5 py-1 text-sm font-medium text-emerald-600 transition hover:text-emerald-500 dark:text-emerald-400 dark:hover:text-emerald-300 sm:py-0"
               >
                 <span>Read article</span>
                 <FiArrowRight

@@ -154,16 +154,34 @@ const Sidebar = memo(function Sidebar({
     }
   }, [pathName]);
 
-  // Escape key closes mobile drawer
+  // Lock background scroll, handle Escape, and auto-close if resized to desktop
   useEffect(() => {
     if (!showDropdown) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setShowDropdown(false);
       }
     };
+
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
+    const handleViewportChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        setShowDropdown(false);
+      }
+    };
+
     document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+    mediaQuery.addEventListener("change", handleViewportChange);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+      mediaQuery.removeEventListener("change", handleViewportChange);
+    };
   }, [showDropdown, setShowDropdown]);
 
   const normalizedFilter = deferredFilterQuery.trim().toLowerCase();
@@ -251,16 +269,16 @@ const Sidebar = memo(function Sidebar({
           onChange={(e) => setFilterQuery(e.target.value)}
           placeholder="Filter topics..."
           aria-label="Filter sidebar topics"
-          className="h-8 w-full min-w-0 rounded-lg border border-zinc-900/10 bg-zinc-50/80 pl-8 pr-7 text-xs text-zinc-800 placeholder:text-zinc-400 transition focus:border-emerald-500/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/15 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-emerald-400/50 dark:focus:bg-white/[0.07]"
+          className="h-10 w-full min-w-0 rounded-lg border border-zinc-900/10 bg-zinc-50/80 pl-8 pr-8 text-base text-zinc-800 placeholder:text-zinc-400 transition focus:border-emerald-500/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/15 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-emerald-400/50 dark:focus:bg-white/[0.07] lg:h-8 lg:pr-7 lg:text-xs"
         />
         {filterQuery && (
           <button
             type="button"
             onClick={() => setFilterQuery("")}
             aria-label="Clear topic filter"
-            className="absolute right-1.5 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded text-zinc-400 hover:bg-zinc-200/70 hover:text-zinc-700 dark:hover:bg-white/10 dark:hover:text-zinc-200"
+            className="absolute right-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded text-zinc-400 hover:bg-zinc-200/70 hover:text-zinc-700 dark:hover:bg-white/10 dark:hover:text-zinc-200 lg:h-5 lg:w-5"
           >
-            <FiX className="h-3 w-3" aria-hidden="true" />
+            <FiX className="h-3.5 w-3.5 lg:h-3 lg:w-3" aria-hidden="true" />
           </button>
         )}
       </div>
@@ -272,7 +290,7 @@ const Sidebar = memo(function Sidebar({
         aria-label={
           allCollapsed ? "Expand all sections" : "Collapse all sections"
         }
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-900/10 bg-zinc-50/80 text-zinc-500 transition hover:border-zinc-900/20 hover:bg-zinc-100 hover:text-zinc-800 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-zinc-100"
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-zinc-900/10 bg-zinc-50/80 text-zinc-500 transition hover:border-zinc-900/20 hover:bg-zinc-100 hover:text-zinc-800 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-zinc-100 lg:h-8 lg:w-8"
       >
         {allCollapsed ? (
           <FiMaximize2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -423,7 +441,7 @@ const Sidebar = memo(function Sidebar({
                                   aria-label={`${
                                     isParentExpanded ? "Collapse" : "Expand"
                                   } ${rootNode.title} guides`}
-                                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-zinc-400 transition hover:bg-zinc-900/5 hover:text-zinc-700 dark:text-zinc-500 dark:hover:bg-white/10 dark:hover:text-zinc-200"
+                                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-zinc-400 transition hover:bg-zinc-900/5 hover:text-zinc-700 dark:text-zinc-500 dark:hover:bg-white/10 dark:hover:text-zinc-200 lg:h-7 lg:w-7"
                                 >
                                   <FiChevronRight
                                     aria-hidden="true"
@@ -474,7 +492,7 @@ const Sidebar = memo(function Sidebar({
                                             onClick={closeDropdown}
                                             href={subRoot.href}
                                             title={subRoot.title}
-                                            className={`flex min-w-0 items-start gap-2 rounded-lg px-2.5 py-1.5 text-xs leading-5 transition lg:py-1 ${
+                                            className={`flex min-w-0 items-start gap-2 rounded-lg px-2.5 py-2 text-[13px] leading-5 transition lg:py-1 lg:text-xs ${
                                               subActive
                                                 ? "bg-gradient-to-r from-emerald-500/15 via-emerald-500/8 to-transparent font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-500/20 dark:from-emerald-400/15 dark:via-emerald-400/8 dark:text-emerald-300 dark:ring-emerald-400/25"
                                                 : "text-zinc-600 hover:bg-zinc-900/[0.04] hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/[0.04] dark:hover:text-white"
@@ -506,14 +524,14 @@ const Sidebar = memo(function Sidebar({
   };
 
   const renderSidebarFooter = () => (
-    <div className="shrink-0 border-t border-zinc-900/10 bg-white/80 px-4 py-3 backdrop-blur-md dark:border-white/10 dark:bg-dark/80">
+    <div className="shrink-0 border-t border-zinc-900/10 bg-white/80 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md dark:border-white/10 dark:bg-dark/80">
       <div className="flex items-center justify-between gap-2">
         <Link
           href="/docs"
           prefetch={false}
           onMouseEnter={() => prefetchRoute("/docs")}
           onClick={closeDropdown}
-          className="inline-flex min-w-0 items-center gap-1.5 text-xs font-medium text-zinc-600 transition hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400"
+          className="inline-flex min-w-0 items-center gap-1.5 py-1 text-xs font-medium text-zinc-600 transition hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400"
         >
           <FiBookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span className="truncate">{totalArticleCount} Guides</span>
@@ -523,7 +541,7 @@ const Sidebar = memo(function Sidebar({
           prefetch={false}
           onMouseEnter={() => prefetchRoute("/docs/contribution-guidelines")}
           onClick={closeDropdown}
-          className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 ring-1 ring-inset ring-emerald-500/20 transition hover:bg-emerald-500/15 dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/25"
+          className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/10 px-3 py-1 text-[11px] font-medium text-emerald-700 ring-1 ring-inset ring-emerald-500/20 transition hover:bg-emerald-500/15 dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/25 lg:px-2.5 lg:py-0.5"
         >
           <FiLayers className="h-3 w-3" aria-hidden="true" />
           <span>Contribute</span>
@@ -537,11 +555,11 @@ const Sidebar = memo(function Sidebar({
       {/* Desktop Fixed Modern Sidepanel */}
       <aside
         aria-label="Documentation sidebar"
-        className="fixed bottom-0 left-0 top-14 z-30 hidden w-72 flex-col overflow-hidden border-r border-zinc-900/10 bg-white/75 backdrop-blur-md dark:border-white/10 dark:bg-dark/75 lg:flex xl:w-80"
+        className="fixed bottom-0 left-0 top-[var(--header-height)] z-30 hidden w-72 flex-col overflow-hidden border-r border-zinc-900/10 bg-white/75 backdrop-blur-md dark:border-white/10 dark:bg-dark/75 lg:flex xl:w-80"
       >
         <div
           ref={desktopScrollRef}
-          className="sidebar-scroller sidebar-fade-mask min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-3.5 pb-6 pt-4 xl:px-4"
+          className="sidebar-scroller sidebar-fade-mask min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-3.5 pb-10 pt-4 xl:px-4"
         >
           {renderFilterToolbar()}
           <nav aria-label="Documentation" className="min-w-0">
@@ -556,7 +574,7 @@ const Sidebar = memo(function Sidebar({
       {showDropdown && (
         <div className="lg:hidden">
           <div
-            className="fixed inset-0 top-14 z-40 bg-zinc-950/40 backdrop-blur-sm dark:bg-black/60"
+            className="fixed inset-0 top-[var(--header-height)] z-40 bg-zinc-950/40 backdrop-blur-sm dark:bg-black/60"
             aria-hidden="true"
             onClick={closeDropdown}
           />
@@ -564,7 +582,7 @@ const Sidebar = memo(function Sidebar({
           <aside
             id="mobile-sidebar"
             aria-label="Mobile navigation"
-            className="fixed bottom-0 left-0 top-14 z-50 flex w-80 max-w-[88dvw] flex-col overflow-hidden border-r border-zinc-900/10 bg-white shadow-2xl dark:border-white/10 dark:bg-lighterDark"
+            className="fixed bottom-0 left-0 top-[var(--header-height)] z-50 flex w-80 max-w-[88dvw] flex-col overflow-hidden border-r border-zinc-900/10 bg-white pl-[env(safe-area-inset-left)] shadow-2xl dark:border-white/10 dark:bg-lighterDark"
           >
             <div className="sidebar-scroller min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-4 pb-6 pt-4">
               {/* Compact Mobile Primary Menu Grid */}
@@ -584,13 +602,13 @@ const Sidebar = memo(function Sidebar({
                           (item.href === "/docs" && pathName === "/docs");
 
                     return (
-                      <li key={item.href}>
+                      <li key={item.href} className="last:odd:col-span-2">
                         <Link
                           href={item.href}
                           prefetch={false}
                           aria-current={active ? "page" : undefined}
                           onClick={closeDropdown}
-                          className={`block truncate rounded-lg px-2.5 py-2 text-center text-xs font-medium transition ${
+                          className={`block truncate rounded-lg px-2.5 py-2.5 text-center text-xs font-medium transition ${
                             active
                               ? "bg-emerald-500/12 font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-500/25 dark:bg-emerald-400/15 dark:text-emerald-300"
                               : "bg-zinc-900/[0.03] text-zinc-700 hover:bg-zinc-900/[0.07] dark:bg-white/[0.04] dark:text-zinc-300 dark:hover:bg-white/[0.08]"

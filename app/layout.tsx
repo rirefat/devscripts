@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
@@ -12,6 +12,12 @@ const inter = Inter({
   preload: true,
   adjustFontFallback: true,
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -54,12 +60,12 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: colorSchemeInitScript }} />
       </head>
       <body
-        className={`${inter.className} min-h-screen bg-white text-zinc-900 antialiased dark:bg-dark dark:text-zinc-100`}
+        className={`${inter.className} min-h-[100dvh] bg-white text-zinc-900 antialiased dark:bg-dark dark:text-zinc-100`}
       >
         <Header sidebarSections={sidebarSections} />
 
-        <div className="pt-14 lg:pl-72 xl:pl-80">
-          <div className="relative px-4 sm:px-6 lg:px-8">
+        <div className="pt-[var(--header-height)] lg:pl-72 xl:pl-80">
+          <div className="relative pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] lg:px-8">
             <main className="flex-auto py-6 sm:py-10 lg:py-12">
               {/* Ambient Green Top Overlay */}
               <div

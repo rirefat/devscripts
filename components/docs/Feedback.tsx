@@ -62,12 +62,12 @@ export default function Feedback({ docId }: FeedbackProps) {
       <p className="text-sm text-zinc-600 dark:text-zinc-400">
         {vote ? "Thanks for your feedback!" : "Was this content helpful?"}
       </p>
-      <div className="inline-grid h-8 grid-cols-[1fr,1px,1fr] overflow-hidden rounded-full border border-zinc-900/10 dark:border-white/10">
+      <div className="inline-grid h-10 grid-cols-[1fr,1px,1fr] overflow-hidden rounded-full border border-zinc-900/10 dark:border-white/10 sm:h-8">
         <button
           type="button"
           aria-pressed={vote === "yes"}
           onClick={() => submitVote("yes")}
-          className={`px-3.5 text-xs font-medium transition ${
+          className={`px-4 text-xs font-medium transition sm:px-3.5 ${
             vote === "yes"
               ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
               : "text-zinc-600 hover:bg-zinc-900/5 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/5 dark:hover:text-white"
@@ -80,7 +80,7 @@ export default function Feedback({ docId }: FeedbackProps) {
           type="button"
           aria-pressed={vote === "no"}
           onClick={() => submitVote("no")}
-          className={`px-3.5 text-xs font-medium transition ${
+          className={`px-4 text-xs font-medium transition sm:px-3.5 ${
             vote === "no"
               ? "bg-rose-500/15 text-rose-700 dark:text-rose-300"
               : "text-zinc-600 hover:bg-zinc-900/5 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/5 dark:hover:text-white"

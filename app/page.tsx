@@ -14,15 +14,15 @@ export default function HomePage() {
   );
 
   return (
-    <div className="mx-auto max-w-6xl space-y-12 sm:space-y-16 sm:px-2 lg:px-6">
+    <div className="mx-auto max-w-6xl space-y-12 sm:space-y-16 lg:px-2">
       {/* Hero Section */}
-      <section className="grid grid-cols-1 items-center gap-8 sm:gap-12 lg:grid-cols-5 lg:gap-10">
-        <div className="flex flex-col justify-center lg:col-span-2">
+      <section className="grid grid-cols-1 items-center gap-8 sm:gap-10 xl:grid-cols-12 xl:gap-10">
+        <div className="flex min-w-0 flex-col justify-center xl:col-span-5">
           <span className="inline-flex w-fit items-center rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/20">
             {siteConfig.tagline}
           </span>
 
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-5xl xl:text-6xl">
+          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl xl:text-5xl 2xl:text-6xl">
             {siteConfig.name}
           </h1>
 
@@ -47,7 +47,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="relative flex justify-center lg:col-span-3 lg:justify-end">
+        <div className="relative flex justify-center xl:col-span-7 xl:justify-end">
           <Image
             src="/banner.png"
             alt={`${siteConfig.name} developer documentation preview`}
@@ -66,11 +66,11 @@ export default function HomePage() {
         aria-label="Documentation overview"
         className="grid grid-cols-1 gap-4 sm:grid-cols-3"
       >
-        <div className="flex items-center gap-4 rounded-2xl border border-zinc-900/10 bg-white/70 p-5 dark:border-white/10 dark:bg-lighterDark/60">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+        <div className="flex items-center gap-3 rounded-2xl border border-zinc-900/10 bg-white/70 p-4 dark:border-white/10 dark:bg-lighterDark/60 lg:flex-col lg:items-start lg:gap-2.5 xl:flex-row xl:items-center xl:gap-4 xl:p-5">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
             <FiBookOpen className="h-5 w-5" aria-hidden="true" />
           </div>
-          <div>
+          <div className="min-w-0">
             <p className="text-2xl font-bold text-zinc-900 dark:text-white">
               {stats.totalDocs}
             </p>
@@ -80,11 +80,11 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="flex items-center gap-4 rounded-2xl border border-zinc-900/10 bg-white/70 p-5 dark:border-white/10 dark:bg-lighterDark/60">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+        <div className="flex items-center gap-3 rounded-2xl border border-zinc-900/10 bg-white/70 p-4 dark:border-white/10 dark:bg-lighterDark/60 lg:flex-col lg:items-start lg:gap-2.5 xl:flex-row xl:items-center xl:gap-4 xl:p-5">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
             <FiLayers className="h-5 w-5" aria-hidden="true" />
           </div>
-          <div>
+          <div className="min-w-0">
             <p className="text-2xl font-bold text-zinc-900 dark:text-white">
               {stats.totalTopics}
             </p>
@@ -94,11 +94,11 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="flex items-center gap-4 rounded-2xl border border-zinc-900/10 bg-white/70 p-5 dark:border-white/10 dark:bg-lighterDark/60">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+        <div className="flex items-center gap-3 rounded-2xl border border-zinc-900/10 bg-white/70 p-4 dark:border-white/10 dark:bg-lighterDark/60 lg:flex-col lg:items-start lg:gap-2.5 xl:flex-row xl:items-center xl:gap-4 xl:p-5">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
             <FiTag className="h-5 w-5" aria-hidden="true" />
           </div>
-          <div>
+          <div className="min-w-0">
             <p className="text-2xl font-bold text-zinc-900 dark:text-white">
               {stats.totalTags}
             </p>
@@ -138,13 +138,13 @@ export default function HomePage() {
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-base font-semibold text-zinc-900 transition group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
+                  <h3 className="min-w-0 break-words text-base font-semibold text-zinc-900 transition group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
                     <Link href={topic.href} prefetch={false}>
                       {topic.title}
                     </Link>
                   </h3>
                   {topic.children.length > 0 && (
-                    <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-2xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+                    <span className="shrink-0 whitespace-nowrap rounded-full bg-zinc-100 px-2 py-0.5 text-2xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
                       {topic.children.length}{" "}
                       {topic.children.length === 1 ? "guide" : "guides"}
                     </span>
@@ -152,13 +152,13 @@ export default function HomePage() {
                 </div>
 
                 {topic.children.length > 0 && (
-                  <ul className="mt-3 space-y-1.5 border-t border-zinc-900/5 pt-3 dark:border-white/5">
+                  <ul className="mt-3 space-y-1 border-t border-zinc-900/5 pt-3 dark:border-white/5">
                     {topic.children.slice(0, 3).map((child) => (
                       <li key={child.id}>
                         <Link
                           href={child.href}
                           prefetch={false}
-                          className="block truncate text-xs text-zinc-600 transition hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400"
+                          className="block truncate py-1 text-xs text-zinc-600 transition hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400 sm:py-0.5"
                         >
                           → {child.title}
                         </Link>

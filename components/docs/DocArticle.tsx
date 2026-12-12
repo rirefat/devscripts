@@ -44,13 +44,13 @@ export default function DocArticle({
   };
 
   return (
-    <div className="mx-auto max-w-6xl sm:px-2 lg:px-6">
+    <div className="mx-auto max-w-6xl lg:px-2">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="flex gap-8 xl:gap-10 2xl:gap-12">
+      <div className="flex gap-8 xl:gap-8 2xl:gap-12">
         <div className="min-w-0 flex-1 max-w-3xl">
           <Breadcrumbs items={breadcrumbs} />
 
@@ -65,7 +65,7 @@ export default function DocArticle({
                 </Link>
               )}
 
-              <h1 className="text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-3xl lg:text-4xl">
+              <h1 className="break-words text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-3xl lg:text-4xl">
                 {doc.title}
               </h1>
 
@@ -115,7 +115,7 @@ export default function DocArticle({
               href={getEditDocUrl(doc.relativePath)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 py-1 text-xs font-medium text-zinc-500 transition hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400"
+              className="inline-flex items-center gap-1.5 py-2 text-xs font-medium text-zinc-500 transition hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400 sm:py-1"
             >
               <FiEdit3 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Edit this page on GitHub</span>

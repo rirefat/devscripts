@@ -181,13 +181,13 @@ export default function CommandSearchDialog({
       ref={dialogRef}
       aria-labelledby={titleId}
       {...closedByProps}
-      className="command-dialog m-auto mt-[4dvh] w-[min(94dvw,38rem)] overflow-hidden rounded-xl border border-zinc-900/10 bg-white p-0 text-zinc-900 shadow-2xl backdrop:bg-zinc-950/45 backdrop:backdrop-blur-sm dark:border-white/10 dark:bg-lighterDark dark:text-zinc-100 sm:mt-[10dvh]"
+      className="command-dialog m-auto mt-[max(1rem,4dvh)] max-h-[90dvh] w-[min(94dvw,38rem)] overflow-hidden rounded-xl border border-zinc-900/10 bg-white p-0 text-zinc-900 shadow-2xl backdrop:bg-zinc-950/45 backdrop:backdrop-blur-sm open:flex open:flex-col dark:border-white/10 dark:bg-lighterDark dark:text-zinc-100 sm:mt-[10dvh]"
     >
       <h1 id={titleId} className="sr-only">
         Search documentation
       </h1>
 
-      <div className="flex items-center gap-3 border-b border-zinc-900/10 px-4 py-3 dark:border-white/10">
+      <div className="flex shrink-0 items-center gap-2.5 border-b border-zinc-900/10 px-3.5 py-3 dark:border-white/10 sm:gap-3 sm:px-4">
         <FiSearch
           className="h-4 w-4 shrink-0 text-zinc-400"
           aria-hidden="true"
@@ -210,7 +210,7 @@ export default function CommandSearchDialog({
               ? `${listboxId}-opt-${activeIndex}`
               : undefined
           }
-          className="w-full bg-transparent text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:text-zinc-100 dark:placeholder:text-zinc-500"
+          className="min-w-0 flex-1 bg-transparent text-base text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:text-zinc-100 dark:placeholder:text-zinc-500 sm:text-sm"
         />
         {query && (
           <button
@@ -221,7 +221,7 @@ export default function CommandSearchDialog({
               inputRef.current?.focus();
             }}
             aria-label="Clear search query"
-            className="rounded px-1.5 py-0.5 text-2xs font-medium text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white"
+            className="shrink-0 rounded px-2 py-1 text-xs font-medium text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white sm:px-1.5 sm:py-0.5 sm:text-2xs"
           >
             Clear
           </button>
@@ -230,13 +230,13 @@ export default function CommandSearchDialog({
           type="button"
           onClick={() => dialogRef.current?.close()}
           aria-label="Close search"
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white sm:h-7 sm:w-7"
         >
           <FiX className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
 
-      <div className="sidebar-scroller max-h-[min(56dvh,24rem)] overflow-y-auto p-2 sm:max-h-[min(60dvh,26rem)]">
+      <div className="sidebar-scroller min-h-0 flex-1 overflow-y-auto p-2 sm:max-h-[min(60dvh,26rem)]">
         <p className="px-2.5 pb-1.5 pt-1 text-2xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
           {isLoading
             ? "Loading index..."
@@ -252,7 +252,7 @@ export default function CommandSearchDialog({
             <div className="h-10 animate-pulse rounded-lg bg-zinc-100 dark:bg-white/5" />
           </div>
         ) : results.length === 0 ? (
-          <div className="px-4 py-10 text-center text-sm text-zinc-500 dark:text-zinc-400">
+          <div className="break-words px-4 py-10 text-center text-sm text-zinc-500 dark:text-zinc-400">
             No documentation found for{" "}
             <span className="font-semibold text-zinc-900 dark:text-white">
               &ldquo;{deferredQuery.trim()}&rdquo;
@@ -290,7 +290,7 @@ export default function CommandSearchDialog({
                           {match.doc.title}
                         </span>
                         {match.doc.parentTitle && (
-                          <span className="shrink-0 rounded bg-zinc-900/5 px-1.5 py-0.5 text-2xs text-zinc-500 dark:bg-white/10 dark:text-zinc-400">
+                          <span className="max-w-[45%] shrink-0 truncate rounded bg-zinc-900/5 px-1.5 py-0.5 text-2xs text-zinc-500 dark:bg-white/10 dark:text-zinc-400">
                             {match.doc.parentTitle}
                           </span>
                         )}
@@ -315,7 +315,7 @@ export default function CommandSearchDialog({
         )}
       </div>
 
-      <div className="flex items-center justify-between border-t border-zinc-900/10 px-4 py-2 text-2xs text-zinc-500 dark:border-white/10 dark:text-zinc-400">
+      <div className="flex shrink-0 items-center justify-between border-t border-zinc-900/10 px-4 py-2 text-2xs text-zinc-500 dark:border-white/10 dark:text-zinc-400">
         <span className="hidden items-center gap-3 sm:flex">
           <span>↑↓ Navigate</span>
           <span>↵ Open</span>

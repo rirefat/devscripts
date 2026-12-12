@@ -40,8 +40,22 @@ function rehypeDocsEnhancements() {
   return (tree: HastNode, file: { data: Record<string, unknown> }) => {
     const headings: TocHeading[] = [];
 
-    const visit = (node: HastNode) => {
+    const visit = (node: HastNode, inTableCell = false) => {
       if (node.type === "element") {
+        // 0. Keep single-token inline code in table cells (e.g. YYYY-MM-DD, scripts/validate-docs.mjs) unbroken
+        if (inTableCell && node.tagName === "code") {
+          const text = getHastText(node).trim();
+          if (text.length > 0 && text.length <= 32 && !/\s/.test(text)) {
+            const existingClasses = Array.isArray(node.properties?.className)
+              ? node.properties.className
+              : [];
+            node.properties = {
+              ...node.properties,
+              className: [...existingClasses, "code-nowrap"],
+            };
+          }
+        }
+
         // 1. Collect ToC headings and add tabindex="-1" for accessible anchor focus
         if (node.tagName === "h2" || node.tagName === "h3") {
           const id =
@@ -135,9 +149,14 @@ function rehypeDocsEnhancements() {
         }
       }
 
+      const nextInTableCell =
+        inTableCell ||
+        (node.type === "element" &&
+          (node.tagName === "td" || node.tagName === "th"));
+
       if (Array.isArray(node.children)) {
         for (const child of node.children) {
-          visit(child);
+          visit(child, nextInTableCell);
         }
       }
     };

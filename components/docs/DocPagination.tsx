@@ -15,7 +15,7 @@ export default function DocPagination({ pagination }: DocPaginationProps) {
       aria-label="Document pagination"
       className="mt-10 grid grid-cols-1 gap-3 border-t border-zinc-900/10 pt-8 dark:border-white/10 sm:mt-12 sm:grid-cols-2 sm:gap-4"
     >
-      <div className={previous ? "" : "hidden sm:block"}>
+      <div className={`min-w-0 ${previous ? "" : "hidden sm:block"}`}>
         {previous && (
           <Link
             href={previous.href}
@@ -32,7 +32,7 @@ export default function DocPagination({ pagination }: DocPaginationProps) {
         )}
       </div>
 
-      <div className={next ? "" : "hidden sm:block"}>
+      <div className={`min-w-0 ${next ? "" : "hidden sm:block"}`}>
         {next && (
           <Link
             href={next.href}

@@ -101,7 +101,7 @@ export default function Header({ sidebarSections }: HeaderProps) {
       <header
         ref={headerRef}
         data-scrolled="false"
-        className="site-header fixed inset-x-0 top-0 z-40 h-14 border-b border-zinc-900/[0.07] bg-white/75 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 dark:border-white/[0.08] dark:bg-dark/75"
+        className="site-header fixed inset-x-0 top-0 z-40 border-b border-zinc-900/[0.07] bg-white/75 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 dark:border-white/[0.08] dark:bg-dark/75"
       >
         {/* Subtle top ambient emerald gradient hairline */}
         <div
@@ -109,16 +109,16 @@ export default function Header({ sidebarSections }: HeaderProps) {
           className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-emerald-500/60 to-transparent opacity-80 dark:via-emerald-400/50"
         />
 
-        <div className="flex h-full items-center justify-between gap-2 px-3 sm:gap-3 sm:px-5 lg:px-6">
+        <div className="flex h-14 items-center justify-between gap-2 px-3 sm:gap-3 sm:px-5 lg:px-6">
           {/* Left: Brand Logo (Desktop) & Mobile Controls */}
-          <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3 lg:flex-initial">
+          <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-3 lg:flex-initial">
             <button
               type="button"
               onClick={() => setShowDropdown((prev) => !prev)}
               aria-label="Toggle navigation"
               aria-expanded={showDropdown}
               aria-controls="mobile-sidebar"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-zinc-900/[0.08] bg-zinc-100/70 text-zinc-700 transition hover:bg-zinc-200/70 hover:text-zinc-950 dark:border-white/[0.08] dark:bg-white/[0.05] dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white lg:hidden"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zinc-900/[0.08] bg-zinc-100/70 text-zinc-700 transition hover:bg-zinc-200/70 hover:text-zinc-950 dark:border-white/[0.08] dark:bg-white/[0.05] dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white lg:hidden"
             >
               {showDropdown ? (
                 <FiX className="h-4 w-4" aria-hidden="true" />
@@ -139,7 +139,7 @@ export default function Header({ sidebarSections }: HeaderProps) {
               onMouseEnter={warmSearch}
               onFocus={warmSearch}
               aria-label="Search documentation"
-              className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-full border border-zinc-900/[0.08] bg-zinc-100/70 px-3.5 text-sm text-zinc-500 transition hover:border-emerald-500/30 hover:bg-white dark:border-white/[0.08] dark:bg-white/[0.05] dark:text-zinc-400 dark:hover:border-emerald-400/30 dark:hover:bg-white/[0.08] sm:max-w-xs lg:hidden"
+              className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-full border border-zinc-900/[0.08] bg-zinc-100/70 px-3 text-sm text-zinc-500 transition hover:border-emerald-500/30 hover:bg-white dark:border-white/[0.08] dark:bg-white/[0.05] dark:text-zinc-400 dark:hover:border-emerald-400/30 dark:hover:bg-white/[0.08] sm:max-w-xs sm:px-3.5 lg:hidden"
             >
               <FiSearch className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span className="truncate text-xs sm:hidden">Search...</span>
@@ -222,7 +222,7 @@ export default function Header({ sidebarSections }: HeaderProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${siteConfig.name} on GitHub`}
-                className="flex h-8 w-8 items-center justify-center rounded-full text-zinc-700 transition hover:bg-white hover:text-zinc-950 hover:shadow-sm dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-zinc-700 transition hover:bg-white hover:text-zinc-950 hover:shadow-sm dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white lg:h-8 lg:w-8"
               >
                 <svg
                   aria-hidden="true"
