@@ -167,6 +167,29 @@ html.theme-switching *::after {
   }
 }
 
+/* Scroll-aware glass header elevation without React re-renders */
+.site-header[data-scrolled="true"] {
+  border-color: rgb(24 24 27 / 0.1);
+  background-color: rgb(255 255 255 / 0.9);
+  box-shadow: 0 4px 20px -4px rgb(15 23 42 / 0.08);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"])
+  .site-header[data-scrolled="true"] {
+  border-color: rgb(255 255 255 / 0.1);
+  background-color: rgb(11 17 32 / 0.9);
+  box-shadow: 0 4px 24px -4px rgb(0 0 0 / 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
+    .site-header[data-scrolled="true"] {
+    border-color: rgb(255 255 255 / 0.1);
+    background-color: rgb(11 17 32 / 0.9);
+    box-shadow: 0 4px 24px -4px rgb(0 0 0 / 0.45);
+  }
+}
+
 /* CSS containment & off-screen rendering deferral for below-the-fold sections */
 .contain-card {
   contain: layout style paint;
@@ -175,6 +198,11 @@ html.theme-switching *::after {
 .defer-below-fold {
   content-visibility: auto;
   contain-intrinsic-block-size: auto 16rem;
+}
+
+.defer-section {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 26rem;
 }
 
 /* Native CSS scrollspy with IntersectionObserver fallback class */

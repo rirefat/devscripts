@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FiArrowRight, FiClock, FiCalendar } from "react-icons/fi";
 import type { DocSummary, TaxonomyType } from "@/types/docs";
 import Breadcrumbs from "./Breadcrumbs";
+import Guides from "./Guides";
 import Tag from "./Tag";
 
 interface TaxonomyGridProps {
@@ -70,7 +71,9 @@ export default function TaxonomyGrid({
               </div>
 
               <h2 className="text-lg font-bold text-zinc-900 transition group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
-                <Link href={doc.href}>{doc.title}</Link>
+                <Link href={doc.href} prefetch={false}>
+                  {doc.title}
+                </Link>
               </h2>
 
               {doc.excerpt && (
@@ -91,6 +94,7 @@ export default function TaxonomyGrid({
 
               <Link
                 href={doc.href}
+                prefetch={false}
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-600 transition hover:text-emerald-500 dark:text-emerald-400 dark:hover:text-emerald-300"
               >
                 <span>Read article</span>
@@ -103,6 +107,8 @@ export default function TaxonomyGrid({
           </article>
         ))}
       </div>
+
+      <Guides />
     </section>
   );
 }

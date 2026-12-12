@@ -4,6 +4,8 @@ import { FiArrowRight, FiBookOpen, FiLayers, FiTag } from "react-icons/fi";
 import { siteConfig } from "@/config/site";
 import { getDocStats, getNavTree } from "@/lib/content/repository";
 
+export const dynamic = "force-static";
+
 export default function HomePage() {
   const navTree = getNavTree();
   const stats = getDocStats();
@@ -108,7 +110,7 @@ export default function HomePage() {
       </section>
 
       {/* Explore Topics */}
-      <section>
+      <section className="defer-section">
         <div className="mb-6 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
           <div>
             <h2 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-white sm:text-2xl">
@@ -120,6 +122,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/docs"
+            prefetch={false}
             className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-emerald-600 hover:text-emerald-500 dark:text-emerald-400"
           >
             <span>View catalog</span>
@@ -131,12 +134,14 @@ export default function HomePage() {
           {featuredTopics.map((topic) => (
             <div
               key={topic.id}
-              className="group flex flex-col justify-between rounded-2xl border border-zinc-900/10 bg-white/80 p-5 shadow-sm transition hover:border-emerald-500/40 hover:shadow-md dark:border-white/10 dark:bg-lighterDark/60 dark:hover:border-emerald-400/40"
+              className="contain-card group flex flex-col justify-between rounded-2xl border border-zinc-900/10 bg-white/80 p-5 shadow-sm transition hover:border-emerald-500/40 hover:shadow-md dark:border-white/10 dark:bg-lighterDark/60 dark:hover:border-emerald-400/40"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-base font-semibold text-zinc-900 transition group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
-                    <Link href={topic.href}>{topic.title}</Link>
+                    <Link href={topic.href} prefetch={false}>
+                      {topic.title}
+                    </Link>
                   </h3>
                   {topic.children.length > 0 && (
                     <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-2xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
@@ -152,6 +157,7 @@ export default function HomePage() {
                       <li key={child.id}>
                         <Link
                           href={child.href}
+                          prefetch={false}
                           className="block truncate text-xs text-zinc-600 transition hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400"
                         >
                           → {child.title}
@@ -165,6 +171,7 @@ export default function HomePage() {
               <div className="mt-4 pt-2">
                 <Link
                   href={topic.href}
+                  prefetch={false}
                   className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 transition hover:text-emerald-500 dark:text-emerald-400"
                 >
                   <span>Open guide</span>

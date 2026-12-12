@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { toast } from "sonner";
+import dynamic from "next/dynamic";
+
+const Toaster = dynamic(
+  () => import("sonner").then((mod) => mod.Toaster),
+  { ssr: false }
+);
 
 type Vote = "yes" | "no" | null;
 
@@ -11,6 +16,7 @@ interface FeedbackProps {
 
 export default function Feedback({ docId }: FeedbackProps) {
   const [vote, setVote] = useState<Vote>(null);
+  const [showToaster, setShowToaster] = useState(false);
   const storageKey = `devscripts:feedback:${docId}`;
 
   useEffect(() => {
@@ -26,14 +32,17 @@ export default function Feedback({ docId }: FeedbackProps) {
     }
   }, [storageKey]);
 
-  const submitVote = (choice: Exclude<Vote, null>) => {
+  const submitVote = async (choice: Exclude<Vote, null>) => {
     setVote(choice);
+    setShowToaster(true);
+
     try {
       window.localStorage.setItem(storageKey, choice);
     } catch {
       // Storage may be unavailable; still show confirmation toast.
     }
 
+    const { toast } = await import("sonner");
     if (choice === "yes") {
       toast("Thanks for your feedback!", {
         duration: 2200,
@@ -80,6 +89,7 @@ export default function Feedback({ docId }: FeedbackProps) {
           No
         </button>
       </div>
+      {showToaster && <Toaster />}
     </div>
   );
 }

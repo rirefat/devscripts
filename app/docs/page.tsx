@@ -5,6 +5,8 @@ import { getAllDocs, getNavSections } from "@/lib/content/repository";
 import { getTaxonomySummaries } from "@/lib/content/taxonomy";
 import Tag from "@/components/docs/Tag";
 
+export const dynamic = "force-static";
+
 export const metadata: Metadata = {
   title: "Documentation Catalog",
   description:
@@ -49,6 +51,7 @@ export default function DocsIndexPage() {
               <Link
                 key={cat.slug}
                 href={`/categories/${encodeURIComponent(cat.slug)}`}
+                prefetch={false}
                 className="inline-flex items-center gap-2 rounded-full border border-zinc-900/10 bg-white/80 px-3.5 py-1.5 text-xs font-medium capitalize text-zinc-800 transition hover:border-emerald-500/40 hover:text-emerald-600 dark:border-white/10 dark:bg-lighterDark/60 dark:text-zinc-200 dark:hover:border-emerald-400/40 dark:hover:text-emerald-400"
               >
                 <span>{cat.name}</span>
@@ -63,8 +66,11 @@ export default function DocsIndexPage() {
 
       {/* Categorized Sections */}
       <div className="space-y-10">
-        {navSections.map((section) => (
-          <section key={section.title} className="space-y-4">
+        {navSections.map((section, sectionIndex) => (
+          <section
+            key={section.title}
+            className={`space-y-4${sectionIndex > 0 ? " defer-section" : ""}`}
+          >
             <h2 className="border-b border-zinc-900/10 pb-2 text-sm font-semibold uppercase tracking-wider text-zinc-700 dark:border-white/10 dark:text-zinc-300">
               {section.title}
             </h2>
@@ -75,13 +81,14 @@ export default function DocsIndexPage() {
                 return (
                   <div
                     key={topic.id}
-                    className="flex flex-col justify-between rounded-2xl border border-zinc-900/10 bg-white/80 p-6 shadow-sm dark:border-white/10 dark:bg-lighterDark/60"
+                    className="contain-card flex flex-col justify-between rounded-2xl border border-zinc-900/10 bg-white/80 p-6 shadow-sm dark:border-white/10 dark:bg-lighterDark/60"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-3">
                         <h3 className="text-lg font-bold text-zinc-900 dark:text-white">
                           <Link
                             href={topic.href}
+                            prefetch={false}
                             className="transition hover:text-emerald-600 dark:hover:text-emerald-400"
                           >
                             {topic.title}
@@ -112,6 +119,7 @@ export default function DocsIndexPage() {
                               >
                                 <Link
                                   href={child.href}
+                                  prefetch={false}
                                   className="min-w-0 truncate text-zinc-700 transition hover:text-emerald-600 dark:text-zinc-300 dark:hover:text-emerald-400"
                                 >
                                   • {child.title}
@@ -131,6 +139,7 @@ export default function DocsIndexPage() {
                     <div className="mt-5 pt-2">
                       <Link
                         href={topic.href}
+                        prefetch={false}
                         className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 hover:text-emerald-500 dark:text-emerald-400"
                       >
                         <span>Read {topic.title}</span>
@@ -150,7 +159,7 @@ export default function DocsIndexPage() {
 
       {/* Popular Tags */}
       {tags.length > 0 && (
-        <section>
+        <section className="defer-below-fold">
           <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
             Popular Tags
           </h2>

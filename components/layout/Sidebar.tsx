@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import {
   FiBookOpen,
   FiChevronDown,
@@ -77,21 +77,30 @@ function getSectionTheme(title: string): SectionTheme {
   return SECTION_THEMES[title.trim().toLowerCase()] ?? DEFAULT_SECTION_THEME;
 }
 
-export default function Sidebar({
+const Sidebar = memo(function Sidebar({
   sections,
   showDropdown,
   setShowDropdown,
 }: SidebarProps) {
   const pathName = usePathname();
+  const router = useRouter();
   const desktopScrollRef = useRef<HTMLDivElement>(null);
 
   const [filterQuery, setFilterQuery] = useState("");
+  const deferredFilterQuery = useDeferredValue(filterQuery);
   const [collapsedSections, setCollapsedSections] = useState<
     Record<string, boolean>
   >({});
   const [expandedParents, setExpandedParents] = useState<
     Record<string, boolean>
   >({});
+
+  const prefetchRoute = useCallback(
+    (href: string) => {
+      router.prefetch(href);
+    },
+    [router]
+  );
 
   // Total published docs count across all sections
   const totalArticleCount = useMemo(
@@ -157,7 +166,7 @@ export default function Sidebar({
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [showDropdown, setShowDropdown]);
 
-  const normalizedFilter = filterQuery.trim().toLowerCase();
+  const normalizedFilter = deferredFilterQuery.trim().toLowerCase();
 
   const filteredSections = useMemo(() => {
     if (!normalizedFilter) return sections;
@@ -382,6 +391,9 @@ export default function Sidebar({
                             <div className="flex min-w-0 items-center gap-0.5">
                               <Link
                                 aria-current={rootActive ? "page" : undefined}
+                                prefetch={false}
+                                onMouseEnter={() => prefetchRoute(rootNode.href)}
+                                onFocus={() => prefetchRoute(rootNode.href)}
                                 onClick={closeDropdown}
                                 href={rootNode.href}
                                 title={rootNode.title}
@@ -452,6 +464,13 @@ export default function Sidebar({
                                             aria-current={
                                               subActive ? "page" : undefined
                                             }
+                                            prefetch={false}
+                                            onMouseEnter={() =>
+                                              prefetchRoute(subRoot.href)
+                                            }
+                                            onFocus={() =>
+                                              prefetchRoute(subRoot.href)
+                                            }
                                             onClick={closeDropdown}
                                             href={subRoot.href}
                                             title={subRoot.title}
@@ -491,6 +510,8 @@ export default function Sidebar({
       <div className="flex items-center justify-between gap-2">
         <Link
           href="/docs"
+          prefetch={false}
+          onMouseEnter={() => prefetchRoute("/docs")}
           onClick={closeDropdown}
           className="inline-flex min-w-0 items-center gap-1.5 text-xs font-medium text-zinc-600 transition hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400"
         >
@@ -499,6 +520,8 @@ export default function Sidebar({
         </Link>
         <Link
           href="/docs/contribution-guidelines"
+          prefetch={false}
+          onMouseEnter={() => prefetchRoute("/docs/contribution-guidelines")}
           onClick={closeDropdown}
           className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 ring-1 ring-inset ring-emerald-500/20 transition hover:bg-emerald-500/15 dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/25"
         >
@@ -564,6 +587,7 @@ export default function Sidebar({
                       <li key={item.href}>
                         <Link
                           href={item.href}
+                          prefetch={false}
                           aria-current={active ? "page" : undefined}
                           onClick={closeDropdown}
                           className={`block truncate rounded-lg px-2.5 py-2 text-center text-xs font-medium transition ${
@@ -593,4 +617,6 @@ export default function Sidebar({
       )}
     </>
   );
-}
+});
+
+export default Sidebar;

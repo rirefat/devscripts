@@ -1,22 +1,8 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { FiArrowRight } from "react-icons/fi";
 import { siteConfig } from "@/config/site";
 
 export default function Guides() {
-  const pathName = usePathname();
-  const showGuides =
-    pathName.startsWith("/docs/") ||
-    pathName.startsWith("/authors/") ||
-    pathName.startsWith("/categories/") ||
-    pathName.startsWith("/tags/");
-
-  if (!showGuides) {
-    return null;
-  }
-
   return (
     <section className="defer-below-fold mx-auto my-12 max-w-6xl sm:my-16 sm:px-2 lg:px-6">
       <h2
@@ -38,6 +24,7 @@ export default function Guides() {
             </div>
             <p className="mt-4">
               <Link
+                prefetch={false}
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-600 transition hover:text-emerald-500 dark:text-emerald-400 dark:hover:text-emerald-300"
                 href={guide.href}
               >

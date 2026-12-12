@@ -6,6 +6,7 @@ import Breadcrumbs, { type BreadcrumbItem } from "./Breadcrumbs";
 import CodeBlockEnhancer from "./CodeBlockEnhancer";
 import DocPagination from "./DocPagination";
 import Feedback from "./Feedback";
+import Guides from "./Guides";
 import TableOfContents from "./TableOfContents";
 import Tag from "./Tag";
 
@@ -126,6 +127,8 @@ export default function DocArticle({
 
         <TableOfContents headings={doc.headings} variant="sidebar" />
       </div>
+
+      <Guides />
     </div>
   );
 }

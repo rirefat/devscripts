@@ -1,10 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { FaGithub } from "react-icons/fa6";
+import { usePathname, useRouter } from "next/navigation";
 import { FiMenu, FiSearch, FiX } from "react-icons/fi";
 import type { SidebarSection } from "@/types/docs";
 import { siteConfig } from "@/config/site";
@@ -12,10 +11,10 @@ import Logo from "./Logo";
 import Sidebar from "./Sidebar";
 import ThemeToggle from "./ThemeToggle";
 
-const CommandSearchDialog = dynamic(
-  () => import("@/components/search/CommandSearchDialog"),
-  { ssr: false }
-);
+const loadSearchDialog = () =>
+  import("@/components/search/CommandSearchDialog");
+
+const CommandSearchDialog = dynamic(loadSearchDialog, { ssr: false });
 
 interface HeaderProps {
   sidebarSections: SidebarSection[];
@@ -25,8 +24,16 @@ export default function Header({ sidebarSections }: HeaderProps) {
   const [showDropdown, setShowDropdown] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchMounted, setSearchMounted] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const prefetchedSearchRef = useRef(false);
   const pathName = usePathname();
+  const router = useRouter();
+
+  const warmSearch = useCallback(() => {
+    if (prefetchedSearchRef.current) return;
+    prefetchedSearchRef.current = true;
+    void loadSearchDialog();
+  }, []);
 
   const openSearch = useCallback(() => {
     setSearchMounted(true);
@@ -37,11 +44,22 @@ export default function Header({ sidebarSections }: HeaderProps) {
     setSearchOpen(false);
   }, []);
 
+  // Zero-re-render scroll elevation via data attribute on <header>
   useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+
+    let scrolled = window.scrollY > 8;
+    header.dataset.scrolled = scrolled ? "true" : "false";
+
     const onScroll = () => {
-      setIsScrolled(window.scrollY > 8);
+      const next = window.scrollY > 8;
+      if (next !== scrolled) {
+        scrolled = next;
+        header.dataset.scrolled = next ? "true" : "false";
+      }
     };
-    onScroll();
+
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -81,11 +99,9 @@ export default function Header({ sidebarSections }: HeaderProps) {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 h-14 border-b backdrop-blur-xl transition-all duration-300 ${
-          isScrolled
-            ? "border-zinc-900/10 bg-white/90 shadow-[0_4px_20px_-4px_rgba(15,23,42,0.08)] dark:border-white/10 dark:bg-dark/90 dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.45)]"
-            : "border-zinc-900/[0.07] bg-white/75 dark:border-white/[0.08] dark:bg-dark/75"
-        }`}
+        ref={headerRef}
+        data-scrolled="false"
+        className="site-header fixed inset-x-0 top-0 z-40 h-14 border-b border-zinc-900/[0.07] bg-white/75 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 dark:border-white/[0.08] dark:bg-dark/75"
       >
         {/* Subtle top ambient emerald gradient hairline */}
         <div
@@ -120,6 +136,8 @@ export default function Header({ sidebarSections }: HeaderProps) {
             <button
               type="button"
               onClick={openSearch}
+              onMouseEnter={warmSearch}
+              onFocus={warmSearch}
               aria-label="Search documentation"
               className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-full border border-zinc-900/[0.08] bg-zinc-100/70 px-3.5 text-sm text-zinc-500 transition hover:border-emerald-500/30 hover:bg-white dark:border-white/[0.08] dark:bg-white/[0.05] dark:text-zinc-400 dark:hover:border-emerald-400/30 dark:hover:bg-white/[0.08] sm:max-w-xs lg:hidden"
             >
@@ -147,6 +165,9 @@ export default function Header({ sidebarSections }: HeaderProps) {
                   <li key={item.href}>
                     <Link
                       href={item.href}
+                      prefetch={false}
+                      onMouseEnter={() => router.prefetch(item.href)}
+                      onFocus={() => router.prefetch(item.href)}
                       aria-current={active ? "page" : undefined}
                       className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[13px] transition-all duration-200 xl:px-3.5 xl:text-sm ${
                         active
@@ -173,6 +194,8 @@ export default function Header({ sidebarSections }: HeaderProps) {
             <button
               type="button"
               onClick={openSearch}
+              onMouseEnter={warmSearch}
+              onFocus={warmSearch}
               aria-label="Search documentation"
               className="group hidden h-9 items-center gap-2 rounded-full border border-zinc-900/[0.09] bg-zinc-100/70 px-3 text-xs text-zinc-500 transition-all hover:border-emerald-500/35 hover:bg-white hover:text-zinc-800 hover:shadow-sm dark:border-white/[0.09] dark:bg-white/[0.04] dark:text-zinc-400 dark:hover:border-emerald-400/35 dark:hover:bg-white/[0.08] dark:hover:text-zinc-200 lg:flex xl:w-52 2xl:w-60"
             >
@@ -201,7 +224,14 @@ export default function Header({ sidebarSections }: HeaderProps) {
                 aria-label={`${siteConfig.name} on GitHub`}
                 className="flex h-8 w-8 items-center justify-center rounded-full text-zinc-700 transition hover:bg-white hover:text-zinc-950 hover:shadow-sm dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white"
               >
-                <FaGithub size="1.25em" aria-hidden="true" />
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="h-[18px] w-[18px]"
+                >
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                </svg>
               </Link>
             </div>
           </div>

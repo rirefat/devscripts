@@ -5,10 +5,13 @@ import { siteConfig } from "@/config/site";
 import { getSidebarSections } from "@/lib/content/repository";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import LazyToaster from "@/components/layout/LazyToaster";
-import Guides from "@/components/docs/Guides";
 
-const inter = Inter({ subsets: ["latin"], display: "swap" });
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  preload: true,
+  adjustFontFallback: true,
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -61,7 +64,7 @@ export default function RootLayout({
               {/* Ambient Green Top Overlay */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -z-10 mx-0 max-w-none overflow-hidden"
+                className="pointer-events-none absolute inset-0 -z-10 mx-0 max-w-none overflow-hidden [contain:layout_style]"
               >
                 <div className="absolute left-1/2 top-0 ml-[-38rem] h-[25rem] w-[81.25rem] dark:[mask-image:linear-gradient(white,transparent)]">
                   <div className="absolute inset-0 bg-gradient-to-r from-[#36b49f] to-[#DBFF75] opacity-40 [mask-image:radial-gradient(farthest-side_at_top,white,transparent)] dark:from-[#36b49f]/30 dark:to-[#DBFF75]/30 dark:opacity-100" />
@@ -69,14 +72,11 @@ export default function RootLayout({
               </div>
 
               {children}
-
-              <Guides />
             </main>
 
             <Footer />
           </div>
         </div>
-        <LazyToaster />
       </body>
     </html>
   );
