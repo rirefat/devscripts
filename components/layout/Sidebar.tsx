@@ -5,10 +5,13 @@ import { usePathname, useRouter } from "next/navigation";
 import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import {
   FiBookOpen,
+  FiCheckCircle,
   FiChevronDown,
   FiChevronRight,
+  FiCloud,
   FiCompass,
   FiCpu,
+  FiDatabase,
   FiFolder,
   FiLayers,
   FiLayout,
@@ -16,6 +19,8 @@ import {
   FiMinimize2,
   FiSearch,
   FiServer,
+  FiShare2,
+  FiShield,
   FiTool,
   FiUsers,
   FiX,
@@ -50,10 +55,35 @@ const SECTION_THEMES: Record<string, SectionTheme> = {
     badgeClass:
       "bg-amber-500/12 text-amber-600 ring-amber-500/20 dark:bg-amber-400/15 dark:text-amber-300 dark:ring-amber-400/25",
   },
+  databases: {
+    icon: FiDatabase,
+    badgeClass:
+      "bg-indigo-500/12 text-indigo-600 ring-indigo-500/20 dark:bg-indigo-400/15 dark:text-indigo-300 dark:ring-indigo-400/25",
+  },
+  "system design": {
+    icon: FiShare2,
+    badgeClass:
+      "bg-fuchsia-500/12 text-fuchsia-600 ring-fuchsia-500/20 dark:bg-fuchsia-400/15 dark:text-fuchsia-300 dark:ring-fuchsia-400/25",
+  },
   ai: {
     icon: FiCpu,
     badgeClass:
       "bg-violet-500/12 text-violet-600 ring-violet-500/20 dark:bg-violet-400/15 dark:text-violet-300 dark:ring-violet-400/25",
+  },
+  "devops & cloud": {
+    icon: FiCloud,
+    badgeClass:
+      "bg-cyan-500/12 text-cyan-600 ring-cyan-500/20 dark:bg-cyan-400/15 dark:text-cyan-300 dark:ring-cyan-400/25",
+  },
+  security: {
+    icon: FiShield,
+    badgeClass:
+      "bg-orange-500/12 text-orange-600 ring-orange-500/20 dark:bg-orange-400/15 dark:text-orange-300 dark:ring-orange-400/25",
+  },
+  "testing & qa": {
+    icon: FiCheckCircle,
+    badgeClass:
+      "bg-lime-500/12 text-lime-700 ring-lime-500/20 dark:bg-lime-400/15 dark:text-lime-300 dark:ring-lime-400/25",
   },
   "tools & resources": {
     icon: FiTool,

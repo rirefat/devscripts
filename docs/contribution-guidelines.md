@@ -106,7 +106,7 @@ Every Markdown file must begin with a valid YAML frontmatter block validated by 
 | `parent` | `string` or `null` | No (default `null`) | Parent document `id` if this is a sub-article (e.g., `'nextjs'`), or `null` for a standalone guide. |
 | `order` | `number` | No (default last) | Controls sort position within its sidebar section or parent group. Lower numbers appear first. |
 | `author` | `string` or `null` | Recommended | Author display name (automatically linked to `/authors/<name>`). |
-| `category` | `string` or `null` | Recommended | Primary topic category (e.g., `'frontend'`, `'backend'`, `'ai'`, `'web development'`, `'tools'`). Links to `/categories/<category>`. |
+| `category` | `string` or `null` | Recommended | Primary topic category (e.g., `'frontend'`, `'backend'`, `'databases'`, `'system design'`, `'ai'`, `'devops'`, `'security'`, `'testing'`). Links to `/categories/<category>`. |
 | `section` | `string` or `null` | Recommended | Sidebar section group. Valid built-in sections are listed below; if omitted, DevScripts infers it from `category`. |
 | `tags` | `string[]` | Recommended | 3–6 concise, lowercase keywords for discovery and search (automatically trimmed and deduplicated). |
 
@@ -117,11 +117,16 @@ The sidebar renders sections in the following order (configured in `config/site.
 1. `Getting Started`
 2. `Frontend`
 3. `Backend`
-4. `AI`
-5. `Tools & Resources`
-6. `Community`
+4. `Databases`
+5. `System Design`
+6. `AI`
+7. `DevOps & Cloud`
+8. `Security`
+9. `Testing & QA`
+10. `Tools & Resources`
+11. `Community`
 
-If `section` is omitted, DevScripts automatically maps categories like `frontend`, `javascript`, and `web development` to **Frontend**, `backend` to **Backend**, `ai` to **AI**, and `tools`/`resources` to **Tools & Resources**.
+If `section` is omitted, DevScripts automatically maps categories like `frontend`, `javascript`, and `web development` to **Frontend**, `backend` to **Backend**, `databases` to **Databases**, `system design` to **System Design**, `ai` to **AI**, `devops`/`cloud` to **DevOps & Cloud**, `security` to **Security**, `testing`/`qa` to **Testing & QA**, and `tools`/`resources` to **Tools & Resources**.
 
 ### Article Templates
 

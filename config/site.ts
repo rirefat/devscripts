@@ -14,7 +14,12 @@ export const SIDEBAR_SECTION_ORDER = [
   "Getting Started",
   "Frontend",
   "Backend",
+  "Databases",
+  "System Design",
   "AI",
+  "DevOps & Cloud",
+  "Security",
+  "Testing & QA",
   "Tools & Resources",
   "Community",
 ] as const;

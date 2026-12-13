@@ -80,8 +80,37 @@ export function resolveSectionName(
   if (normalizedCategory === "backend") {
     return "Backend";
   }
+  if (
+    normalizedCategory === "databases" ||
+    normalizedCategory === "database"
+  ) {
+    return "Databases";
+  }
+  if (
+    normalizedCategory === "system design" ||
+    normalizedCategory === "architecture"
+  ) {
+    return "System Design";
+  }
   if (normalizedCategory === "ai") {
     return "AI";
+  }
+  if (
+    normalizedCategory === "devops" ||
+    normalizedCategory === "cloud" ||
+    normalizedCategory === "devops & cloud"
+  ) {
+    return "DevOps & Cloud";
+  }
+  if (normalizedCategory === "security") {
+    return "Security";
+  }
+  if (
+    normalizedCategory === "testing" ||
+    normalizedCategory === "qa" ||
+    normalizedCategory === "testing & qa"
+  ) {
+    return "Testing & QA";
   }
   if (
     normalizedCategory.includes("tool") ||
