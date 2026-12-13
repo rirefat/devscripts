@@ -37,7 +37,7 @@ export default function TaxonomyGrid({
         <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
           {badge}
         </p>
-        <h1 className="mt-2 break-words text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
+        <h1 className="mt-2 break-words text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-slate-200 sm:text-4xl">
           {label}
         </h1>
         <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
@@ -70,7 +70,7 @@ export default function TaxonomyGrid({
                 </span>
               </div>
 
-              <h2 className="break-words text-lg font-bold text-zinc-900 transition group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
+              <h2 className="break-words text-lg font-bold text-zinc-900 transition group-hover:text-emerald-600 dark:text-slate-200 dark:group-hover:text-emerald-300">
                 <Link href={doc.href} prefetch={false}>
                   {doc.title}
                 </Link>

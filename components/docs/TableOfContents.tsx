@@ -98,7 +98,7 @@ export default function TableOfContents({
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-controls={panelId}
-          className="flex min-h-[44px] w-full items-center justify-between gap-2 px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-zinc-900 dark:text-white"
+          className="flex min-h-[44px] w-full items-center justify-between gap-2 px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-zinc-900 dark:text-slate-200"
         >
           <span className="inline-flex items-center gap-2">
             <FiList
@@ -148,7 +148,7 @@ export default function TableOfContents({
   return (
     <aside className="hidden xl:block xl:w-56 xl:shrink-0 2xl:w-64">
       <div className="sidebar-scroller sticky top-[calc(var(--header-height)+1.5rem)] max-h-[calc(100dvh-var(--header-height)-2.5rem)] overflow-y-auto overflow-x-hidden pl-2">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-zinc-900 dark:text-white">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-zinc-900 dark:text-slate-200">
           On This Page
         </p>
         <nav ref={navRef} aria-label="On this page" className="toc-scrollspy">
@@ -157,7 +157,7 @@ export default function TableOfContents({
               <li key={heading.id} className="min-w-0">
                 <a
                   href={`#${heading.id}`}
-                  className={`toc-link block break-words border-l-2 border-transparent py-0.5 text-zinc-600 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white ${
+                  className={`toc-link block break-words border-l-2 border-transparent py-0.5 text-zinc-600 transition hover:text-zinc-900 dark:text-slate-400 dark:hover:text-slate-200 ${
                     heading.level === 3 ? "pl-5" : "pl-3"
                   }`}
                 >

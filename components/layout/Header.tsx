@@ -106,7 +106,7 @@ export default function Header({ sidebarSections }: HeaderProps) {
         {/* Subtle top ambient emerald gradient hairline */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-emerald-500/60 to-transparent opacity-80 dark:via-emerald-400/50"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-emerald-500/60 to-transparent opacity-80 dark:via-emerald-400/35"
         />
 
         <div className="flex h-14 items-center justify-between gap-2 px-3 sm:gap-3 sm:px-5 lg:px-6">
@@ -171,8 +171,8 @@ export default function Header({ sidebarSections }: HeaderProps) {
                       aria-current={active ? "page" : undefined}
                       className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[13px] transition-all duration-200 xl:px-3.5 xl:text-sm ${
                         active
-                          ? "bg-white font-semibold text-emerald-700 shadow-sm ring-1 ring-zinc-900/[0.06] dark:bg-zinc-800/95 dark:text-emerald-300 dark:ring-white/10"
-                          : "font-medium text-zinc-600 hover:bg-white/60 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
+                          ? "bg-white font-semibold text-emerald-700 shadow-sm ring-1 ring-zinc-900/[0.06] dark:bg-white/[0.09] dark:text-emerald-300 dark:ring-white/10"
+                          : "font-medium text-zinc-600 hover:bg-white/60 hover:text-zinc-950 dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-slate-100"
                       }`}
                     >
                       {active && (

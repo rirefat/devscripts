@@ -65,7 +65,7 @@ export default function DocArticle({
                 </Link>
               )}
 
-              <h1 className="break-words text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-3xl lg:text-4xl">
+              <h1 className="break-words text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-slate-200 sm:text-3xl lg:text-4xl">
                 {doc.title}
               </h1>
 

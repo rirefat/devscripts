@@ -22,25 +22,25 @@ export default function HomePage() {
             {siteConfig.tagline}
           </span>
 
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl xl:text-5xl 2xl:text-6xl">
+          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-200 sm:text-5xl xl:text-5xl 2xl:text-6xl">
             {siteConfig.name}
           </h1>
 
-          <p className="mt-4 text-sm leading-6 text-slate-700 dark:text-zinc-300 sm:mt-5 sm:text-base sm:leading-7 lg:text-lg lg:leading-8">
+          <p className="mt-4 text-sm leading-6 text-slate-700 dark:text-slate-300 sm:mt-5 sm:text-base sm:leading-7 lg:text-lg lg:leading-8">
             {siteConfig.description}
           </p>
 
           <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
             <Link
               href="/docs/introduction"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-700 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-700 dark:bg-emerald-400/85 dark:text-slate-950 dark:hover:bg-emerald-300/90 sm:w-auto"
             >
               <span>Get Started</span>
               <FiArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/docs"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-zinc-900/15 bg-white/70 px-5 py-3 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-100 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-zinc-900/15 bg-white/70 px-5 py-3 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-100 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:bg-white/[0.08] sm:w-auto"
             >
               <span>Browse All Docs</span>
             </Link>
@@ -56,7 +56,7 @@ export default function HomePage() {
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 600px, 630px"
             priority
             fetchPriority="high"
-            className="aspect-[853/682] w-full max-w-[630px] rounded-2xl bg-slate-200 shadow-xl shadow-black/5 ring-1 ring-slate-900/5 dark:bg-slate-800 dark:ring-white/10"
+            className="aspect-[853/682] w-full max-w-[630px] rounded-2xl bg-slate-200 shadow-xl shadow-black/5 ring-1 ring-slate-900/5 transition dark:bg-lighterDark dark:brightness-[0.85] dark:contrast-[0.95] dark:saturate-[0.92] dark:ring-white/10"
           />
         </div>
       </section>
@@ -71,7 +71,7 @@ export default function HomePage() {
             <FiBookOpen className="h-5 w-5" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <p className="text-2xl font-bold text-zinc-900 dark:text-white">
+            <p className="text-2xl font-bold text-zinc-900 dark:text-slate-200">
               {stats.totalDocs}
             </p>
             <p className="text-xs text-zinc-600 dark:text-zinc-400">
@@ -85,7 +85,7 @@ export default function HomePage() {
             <FiLayers className="h-5 w-5" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <p className="text-2xl font-bold text-zinc-900 dark:text-white">
+            <p className="text-2xl font-bold text-zinc-900 dark:text-slate-200">
               {stats.totalTopics}
             </p>
             <p className="text-xs text-zinc-600 dark:text-zinc-400">
@@ -99,7 +99,7 @@ export default function HomePage() {
             <FiTag className="h-5 w-5" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <p className="text-2xl font-bold text-zinc-900 dark:text-white">
+            <p className="text-2xl font-bold text-zinc-900 dark:text-slate-200">
               {stats.totalTags}
             </p>
             <p className="text-xs text-zinc-600 dark:text-zinc-400">
@@ -113,7 +113,7 @@ export default function HomePage() {
       <section className="defer-section">
         <div className="mb-6 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <h2 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-white sm:text-2xl">
+            <h2 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-slate-200 sm:text-2xl">
               Explore Documentation Tracks
             </h2>
             <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
@@ -138,7 +138,7 @@ export default function HomePage() {
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="min-w-0 break-words text-base font-semibold text-zinc-900 transition group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
+                  <h3 className="min-w-0 break-words text-base font-semibold text-zinc-900 transition group-hover:text-emerald-600 dark:text-slate-200 dark:group-hover:text-emerald-300">
                     <Link href={topic.href} prefetch={false}>
                       {topic.title}
                     </Link>

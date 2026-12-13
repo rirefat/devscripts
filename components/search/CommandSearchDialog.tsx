@@ -181,7 +181,7 @@ export default function CommandSearchDialog({
       ref={dialogRef}
       aria-labelledby={titleId}
       {...closedByProps}
-      className="command-dialog m-auto mt-[max(1rem,4dvh)] max-h-[90dvh] w-[min(94dvw,38rem)] overflow-hidden rounded-xl border border-zinc-900/10 bg-white p-0 text-zinc-900 shadow-2xl backdrop:bg-zinc-950/45 backdrop:backdrop-blur-sm open:flex open:flex-col dark:border-white/10 dark:bg-lighterDark dark:text-zinc-100 sm:mt-[10dvh]"
+      className="command-dialog m-auto mt-[max(1rem,4dvh)] max-h-[90dvh] w-[min(94dvw,38rem)] overflow-hidden rounded-xl border border-zinc-900/10 bg-white p-0 text-zinc-900 shadow-2xl backdrop:bg-zinc-950/45 backdrop:backdrop-blur-sm open:flex open:flex-col dark:border-white/10 dark:bg-lighterDark dark:text-slate-200 sm:mt-[10dvh]"
     >
       <h1 id={titleId} className="sr-only">
         Search documentation
@@ -254,7 +254,7 @@ export default function CommandSearchDialog({
         ) : results.length === 0 ? (
           <div className="break-words px-4 py-10 text-center text-sm text-zinc-500 dark:text-zinc-400">
             No documentation found for{" "}
-            <span className="font-semibold text-zinc-900 dark:text-white">
+            <span className="font-semibold text-zinc-900 dark:text-slate-200">
               &ldquo;{deferredQuery.trim()}&rdquo;
             </span>
             .

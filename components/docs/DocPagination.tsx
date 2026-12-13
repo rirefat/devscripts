@@ -25,7 +25,7 @@ export default function DocPagination({ pagination }: DocPaginationProps) {
               <FiArrowLeft className="h-3.5 w-3.5 transition group-hover:-translate-x-0.5" />
               Previous
             </span>
-            <span className="mt-1.5 break-words text-sm font-semibold text-zinc-900 group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
+            <span className="mt-1.5 break-words text-sm font-semibold text-zinc-900 group-hover:text-emerald-600 dark:text-slate-200 dark:group-hover:text-emerald-300">
               {previous.title}
             </span>
           </Link>
@@ -42,7 +42,7 @@ export default function DocPagination({ pagination }: DocPaginationProps) {
               Next
               <FiArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
             </span>
-            <span className="mt-1.5 break-words text-sm font-semibold text-zinc-900 group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
+            <span className="mt-1.5 break-words text-sm font-semibold text-zinc-900 group-hover:text-emerald-600 dark:text-slate-200 dark:group-hover:text-emerald-300">
               {next.title}
             </span>
           </Link>

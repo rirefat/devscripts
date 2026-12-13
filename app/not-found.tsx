@@ -22,7 +22,7 @@ export default function NotFound() {
         </svg>
       </div>
 
-      <h1 className="mb-3 text-2xl font-extrabold text-zinc-900 dark:text-white sm:text-4xl">
+      <h1 className="mb-3 text-2xl font-extrabold text-zinc-900 dark:text-slate-200 sm:text-4xl">
         404 — Page Not Found
       </h1>
       <p className="mb-8 max-w-md text-sm text-zinc-600 dark:text-zinc-400 sm:text-base">
@@ -32,13 +32,13 @@ export default function NotFound() {
       <div className="flex w-full max-w-xs flex-col justify-center gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap">
         <Link
           href="/"
-          className="inline-flex justify-center rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-700 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400 sm:py-2.5"
+          className="inline-flex justify-center rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-700 dark:bg-emerald-400/85 dark:text-slate-950 dark:hover:bg-emerald-300/90 sm:py-2.5"
         >
           Back to Homepage
         </Link>
         <Link
           href="/docs"
-          className="inline-flex justify-center rounded-lg border border-zinc-900/15 px-5 py-3 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-100 dark:border-white/15 dark:text-white dark:hover:bg-white/10 sm:py-2.5"
+          className="inline-flex justify-center rounded-lg border border-zinc-900/15 px-5 py-3 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-100 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/[0.08] sm:py-2.5"
         >
           Browse All Docs
         </Link>

@@ -27,7 +27,7 @@ export default function DocsIndexPage() {
         <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
           Knowledge Base
         </p>
-        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
+        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-slate-200 sm:text-4xl">
           All Documentation
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">
@@ -85,7 +85,7 @@ export default function DocsIndexPage() {
                   >
                     <div>
                       <div className="flex items-start justify-between gap-3">
-                        <h3 className="min-w-0 break-words text-lg font-bold text-zinc-900 dark:text-white">
+                        <h3 className="min-w-0 break-words text-lg font-bold text-zinc-900 dark:text-slate-200">
                           <Link
                             href={topic.href}
                             prefetch={false}

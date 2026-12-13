@@ -60,7 +60,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: colorSchemeInitScript }} />
       </head>
       <body
-        className={`${inter.className} min-h-[100dvh] bg-white text-zinc-900 antialiased dark:bg-dark dark:text-zinc-100`}
+        className={`${inter.className} min-h-[100dvh] bg-white text-zinc-900 antialiased dark:bg-dark dark:text-slate-200`}
       >
         <Header sidebarSections={sidebarSections} />
 
@@ -73,7 +73,7 @@ export default function RootLayout({
                 className="pointer-events-none absolute inset-0 -z-10 mx-0 max-w-none overflow-hidden [contain:layout_style]"
               >
                 <div className="absolute left-1/2 top-0 ml-[-38rem] h-[25rem] w-[81.25rem] dark:[mask-image:linear-gradient(white,transparent)]">
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#36b49f] to-[#DBFF75] opacity-40 [mask-image:radial-gradient(farthest-side_at_top,white,transparent)] dark:from-[#36b49f]/30 dark:to-[#DBFF75]/30 dark:opacity-100" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#36b49f] to-[#DBFF75] opacity-40 [mask-image:radial-gradient(farthest-side_at_top,white,transparent)] dark:from-[#2d8f7e]/22 dark:to-[#6ea89c]/10 dark:opacity-80" />
                 </div>
               </div>
 

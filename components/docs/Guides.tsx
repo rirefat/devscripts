@@ -7,7 +7,7 @@ export default function Guides() {
     <section className="defer-below-fold my-12 sm:my-16">
       <h2
         id="guides"
-        className="scroll-mt-24 text-lg font-semibold text-zinc-900 dark:text-white"
+        className="scroll-mt-24 text-lg font-semibold text-zinc-900 dark:text-slate-200"
       >
         Featured Guides
       </h2>
@@ -15,7 +15,7 @@ export default function Guides() {
         {siteConfig.featuredGuides.map((guide) => (
           <div key={guide.href} className="group flex flex-col justify-between">
             <div>
-              <h3 className="text-sm font-semibold text-zinc-900 dark:text-white">
+              <h3 className="text-sm font-semibold text-zinc-900 dark:text-slate-200">
                 {guide.title}
               </h3>
               <p className="mt-1.5 text-sm leading-6 text-zinc-600 dark:text-zinc-400">

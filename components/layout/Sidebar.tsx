@@ -355,7 +355,7 @@ const Sidebar = memo(function Sidebar({
                   >
                     <SectionIcon className="h-3.5 w-3.5" aria-hidden={true} />
                   </span>
-                  <span className="min-w-0 truncate text-xs font-semibold tracking-wide text-zinc-900 dark:text-zinc-100">
+                  <span className="min-w-0 truncate text-xs font-semibold tracking-wide text-zinc-900 dark:text-slate-200">
                     {section.title}
                   </span>
                 </span>
@@ -419,8 +419,8 @@ const Sidebar = memo(function Sidebar({
                                   rootActive
                                     ? "bg-gradient-to-r from-emerald-500/15 via-emerald-500/8 to-transparent font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-500/20 dark:from-emerald-400/15 dark:via-emerald-400/8 dark:text-emerald-300 dark:ring-emerald-400/25"
                                     : hasActiveChild
-                                      ? "font-medium text-zinc-950 hover:bg-zinc-900/[0.04] dark:text-white dark:hover:bg-white/[0.04]"
-                                      : "text-zinc-700 hover:bg-zinc-900/[0.04] hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/[0.04] dark:hover:text-white"
+                                      ? "font-medium text-zinc-950 hover:bg-zinc-900/[0.04] dark:text-slate-200 dark:hover:bg-white/[0.04]"
+                                      : "text-zinc-700 hover:bg-zinc-900/[0.04] hover:text-zinc-950 dark:text-slate-300/90 dark:hover:bg-white/[0.04] dark:hover:text-slate-100"
                                 }`}
                               >
                                 <span className="min-w-0 flex-1 truncate">
@@ -495,7 +495,7 @@ const Sidebar = memo(function Sidebar({
                                             className={`flex min-w-0 items-start gap-2 rounded-lg px-2.5 py-2 text-[13px] leading-5 transition lg:py-1 lg:text-xs ${
                                               subActive
                                                 ? "bg-gradient-to-r from-emerald-500/15 via-emerald-500/8 to-transparent font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-500/20 dark:from-emerald-400/15 dark:via-emerald-400/8 dark:text-emerald-300 dark:ring-emerald-400/25"
-                                                : "text-zinc-600 hover:bg-zinc-900/[0.04] hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/[0.04] dark:hover:text-white"
+                                                : "text-zinc-600 hover:bg-zinc-900/[0.04] hover:text-zinc-950 dark:text-slate-400 dark:hover:bg-white/[0.04] dark:hover:text-slate-200"
                                             }`}
                                           >
                                             <span className="min-w-0 flex-1 break-words">

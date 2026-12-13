@@ -17,7 +17,7 @@ export default function Logo({ compact = false }: LogoProps) {
         <Image
           src="/logo.png"
           alt={siteConfig.name}
-          className="h-9 w-9 object-contain transition dark:invert dark:brightness-110"
+          className="h-9 w-9 object-contain transition dark:invert dark:opacity-85"
           width={36}
           height={36}
           sizes="36px"
@@ -35,7 +35,7 @@ export default function Logo({ compact = false }: LogoProps) {
       <Image
         src="/logo-full.png"
         alt={siteConfig.name}
-        className="h-auto w-36 transition dark:invert dark:brightness-110 xl:w-40"
+        className="h-auto w-36 transition dark:invert dark:opacity-85 xl:w-40"
         width={162}
         height={54}
         sizes="(min-width: 1280px) 160px, 144px"
