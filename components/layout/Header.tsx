@@ -129,7 +129,7 @@ export default function Header({ sidebarSections }: HeaderProps) {
 
             <Logo compact />
 
-            <div className="hidden lg:flex lg:w-40 lg:shrink-0 lg:items-center xl:w-52 2xl:w-64">
+            <div className="hidden lg:flex lg:w-48 lg:shrink-0 lg:items-center xl:w-52 2xl:w-64">
               <Logo />
             </div>
 
