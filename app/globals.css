@@ -606,3 +606,195 @@ html.theme-switching *::after {
     }
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Mobile navigation drawer motion                                     */
+/* Compositor-only (transform / opacity) so it stays 60fps on phones.  */
+/* ------------------------------------------------------------------ */
+.drawer-root {
+  --drawer-ease-in: cubic-bezier(0.32, 0.72, 0, 1); /* soft spring settle */
+  --drawer-ease-out: cubic-bezier(0.4, 0, 1, 1); /* quick, decisive exit */
+  visibility: hidden;
+  /* Stay visible until the exit animation has finished */
+  transition: visibility 0s linear 340ms;
+}
+
+.drawer-root[data-state="open"] {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.drawer-backdrop {
+  opacity: 0;
+  transition: opacity 300ms var(--drawer-ease-out);
+}
+
+.drawer-root[data-state="open"] .drawer-backdrop {
+  opacity: 1;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.drawer-panel {
+  transform: translate3d(-100%, 0, 0) scale(0.96);
+  transform-origin: left center;
+  opacity: 0.6;
+  box-shadow: none;
+  transition:
+    transform 320ms var(--drawer-ease-out),
+    opacity 320ms var(--drawer-ease-out),
+    box-shadow 320ms var(--drawer-ease-out);
+  will-change: transform;
+}
+
+.drawer-root[data-state="open"] .drawer-panel {
+  transform: translate3d(0, 0, 0) scale(1);
+  opacity: 1;
+  box-shadow:
+    24px 0 48px -12px rgb(0 0 0 / 0.18),
+    1px 0 0 rgb(16 185 129 / 0.08);
+  transition:
+    transform 560ms var(--drawer-ease-in),
+    opacity 300ms ease-out,
+    box-shadow 560ms var(--drawer-ease-in);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
+    .drawer-root[data-state="open"]
+    .drawer-panel {
+    box-shadow:
+      24px 0 56px -12px rgb(0 0 0 / 0.6),
+      1px 0 0 rgb(52 211 153 / 0.1);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"])
+  .drawer-root[data-state="open"]
+  .drawer-panel {
+  box-shadow:
+    24px 0 56px -12px rgb(0 0 0 / 0.6),
+    1px 0 0 rgb(52 211 153 / 0.1);
+}
+
+/* Emerald light-edge that "draws" down the drawer's right border */
+.drawer-edge {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 1.5px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgb(16 185 129 / 0.7) 20%,
+    rgb(52 211 153 / 0.35) 60%,
+    transparent
+  );
+  transform: scaleY(0);
+  transform-origin: top;
+  opacity: 0;
+  transition:
+    transform 200ms var(--drawer-ease-out),
+    opacity 200ms var(--drawer-ease-out);
+}
+
+.drawer-root[data-state="open"] .drawer-edge {
+  transform: scaleY(1);
+  opacity: 1;
+  transition:
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 180ms,
+    opacity 400ms ease-out 180ms;
+}
+
+/* Content cascades in after the panel, and fades out together on close */
+.drawer-stagger {
+  opacity: 0;
+  transform: translate3d(-14px, 0, 0);
+  transition:
+    opacity 160ms var(--drawer-ease-out),
+    transform 160ms var(--drawer-ease-out);
+}
+
+.drawer-root[data-state="open"] .drawer-stagger {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(110ms + var(--i, 0) * 32ms);
+}
+
+/* Hamburger → close morph */
+.menu-morph {
+  position: relative;
+  display: block;
+  width: 16px;
+  height: 12px;
+}
+
+.menu-morph > span {
+  position: absolute;
+  left: 0;
+  height: 1.5px;
+  width: 100%;
+  border-radius: 9999px;
+  background-color: currentColor;
+  transform-origin: center;
+  transition:
+    transform 450ms cubic-bezier(0.68, -0.35, 0.27, 1.35),
+    opacity 200ms ease,
+    width 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-morph > span:nth-child(1) {
+  top: 0;
+}
+
+.menu-morph > span:nth-child(2) {
+  top: 5.25px;
+  width: 65%;
+}
+
+.menu-morph > span:nth-child(3) {
+  top: 10.5px;
+}
+
+.menu-morph[data-open="true"] > span:nth-child(1) {
+  transform: translate3d(0, 5.25px, 0) rotate(45deg);
+}
+
+.menu-morph[data-open="true"] > span:nth-child(2) {
+  opacity: 0;
+  width: 0;
+}
+
+.menu-morph[data-open="true"] > span:nth-child(3) {
+  transform: translate3d(0, -5.25px, 0) rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer-panel,
+  .drawer-root[data-state="open"] .drawer-panel,
+  .drawer-stagger,
+  .drawer-root[data-state="open"] .drawer-stagger,
+  .drawer-edge,
+  .drawer-root[data-state="open"] .drawer-edge {
+    transform: none;
+    transition: opacity 150ms linear;
+    transition-delay: 0s;
+  }
+
+  .drawer-panel {
+    opacity: 0;
+  }
+
+  .drawer-root {
+    transition-delay: 150ms;
+  }
+
+  .menu-morph > span {
+    transition: none;
+  }
+}

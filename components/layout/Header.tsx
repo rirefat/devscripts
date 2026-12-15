@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { FiMenu, FiSearch, FiX } from "react-icons/fi";
+import { FiSearch } from "react-icons/fi";
 import type { SidebarSection } from "@/types/docs";
 import { siteConfig } from "@/config/site";
 import Logo from "./Logo";
@@ -118,13 +118,18 @@ export default function Header({ sidebarSections }: HeaderProps) {
               aria-label="Toggle navigation"
               aria-expanded={showDropdown}
               aria-controls="mobile-sidebar"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zinc-900/[0.08] bg-zinc-100/70 text-zinc-700 transition hover:bg-zinc-200/70 hover:text-zinc-950 dark:border-white/[0.08] dark:bg-white/[0.05] dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white lg:hidden"
+              data-open={showDropdown ? "true" : "false"}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zinc-900/[0.08] bg-zinc-100/70 text-zinc-700 transition-[background-color,border-color,color,box-shadow] duration-300 hover:bg-zinc-200/70 hover:text-zinc-950 data-[open=true]:border-emerald-500/30 data-[open=true]:bg-emerald-500/10 data-[open=true]:text-emerald-700 data-[open=true]:shadow-[0_0_0_4px_rgb(16_185_129/0.08)] dark:border-white/[0.08] dark:bg-white/[0.05] dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white dark:data-[open=true]:border-emerald-400/30 dark:data-[open=true]:bg-emerald-400/10 dark:data-[open=true]:text-emerald-300 dark:data-[open=true]:shadow-[0_0_0_4px_rgb(52_211_153/0.08)] lg:hidden"
             >
-              {showDropdown ? (
-                <FiX className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <FiMenu className="h-4 w-4" aria-hidden="true" />
-              )}
+              <span
+                aria-hidden="true"
+                className="menu-morph"
+                data-open={showDropdown ? "true" : "false"}
+              >
+                <span />
+                <span />
+                <span />
+              </span>
             </button>
 
             <Logo compact />

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { type CSSProperties, memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import {
   FiBookOpen,
   FiCheckCircle,
@@ -115,6 +115,12 @@ const Sidebar = memo(function Sidebar({
   const pathName = usePathname();
   const router = useRouter();
   const desktopScrollRef = useRef<HTMLDivElement>(null);
+  const drawerRootRef = useRef<HTMLDivElement>(null);
+
+  // Drawer is mounted lazily on first open, then kept mounted so it can
+  // animate out as smoothly as it animates in.
+  const [drawerMounted, setDrawerMounted] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   const [filterQuery, setFilterQuery] = useState("");
   const deferredFilterQuery = useDeferredValue(filterQuery);
@@ -143,6 +149,30 @@ const Sidebar = memo(function Sidebar({
       ),
     [sections]
   );
+
+  // Drive the drawer's data-state; wait two frames after mounting so the
+  // closed state is painted before transitioning to open.
+  useEffect(() => {
+    if (!showDropdown) {
+      setDrawerOpen(false);
+      return;
+    }
+    setDrawerMounted(true);
+    let secondFrame = 0;
+    const firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => setDrawerOpen(true));
+    });
+    return () => {
+      cancelAnimationFrame(firstFrame);
+      cancelAnimationFrame(secondFrame);
+    };
+  }, [showDropdown]);
+
+  // Keep the closed drawer out of the tab order and accessibility tree
+  useEffect(() => {
+    const root = drawerRootRef.current;
+    if (root) root.inert = !drawerOpen;
+  }, [drawerOpen, drawerMounted]);
 
   // Close mobile drawer on route change
   useEffect(() => {
@@ -601,10 +631,15 @@ const Sidebar = memo(function Sidebar({
       </aside>
 
       {/* Mobile Slide-Over Navigation Drawer */}
-      {showDropdown && (
-        <div className="lg:hidden">
+      {drawerMounted && (
+        <div
+          ref={drawerRootRef}
+          data-state={drawerOpen ? "open" : "closed"}
+          aria-hidden={!drawerOpen}
+          className="drawer-root lg:hidden"
+        >
           <div
-            className="fixed inset-0 top-[var(--header-height)] z-40 bg-zinc-950/40 backdrop-blur-sm dark:bg-black/60"
+            className="drawer-backdrop fixed inset-0 top-[var(--header-height)] z-40 bg-zinc-950/40 backdrop-blur-sm dark:bg-black/60"
             aria-hidden="true"
             onClick={closeDropdown}
           />
@@ -612,19 +647,25 @@ const Sidebar = memo(function Sidebar({
           <aside
             id="mobile-sidebar"
             aria-label="Mobile navigation"
-            className="fixed bottom-0 left-0 top-[var(--header-height)] z-50 flex w-80 max-w-[88dvw] flex-col overflow-hidden border-r border-zinc-900/10 bg-white pl-[env(safe-area-inset-left)] shadow-2xl dark:border-white/10 dark:bg-lighterDark"
+            className="drawer-panel fixed bottom-0 left-0 top-[var(--header-height)] z-50 flex w-80 max-w-[88dvw] flex-col overflow-hidden border-r border-zinc-900/10 bg-white pl-[env(safe-area-inset-left)] dark:border-white/10 dark:bg-lighterDark"
           >
+            {/* Emerald light-edge that draws itself as the drawer settles */}
+            <span aria-hidden="true" className="drawer-edge" />
+
             <div className="sidebar-scroller min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-4 pb-6 pt-4">
               {/* Compact Mobile Primary Menu Grid */}
               <nav
                 aria-label="Mobile primary menu"
                 className="mb-5 border-b border-zinc-900/10 pb-4 dark:border-white/10"
               >
-                <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                <p
+                  className="drawer-stagger mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400"
+                  style={{ "--i": 0 } as CSSProperties}
+                >
                   Quick Navigation
                 </p>
                 <ul role="list" className="grid grid-cols-2 gap-1.5">
-                  {siteConfig.mainNav.map((item) => {
+                  {siteConfig.mainNav.map((item, index) => {
                     const active =
                       item.href === "/"
                         ? pathName === "/"
@@ -632,7 +673,11 @@ const Sidebar = memo(function Sidebar({
                           (item.href === "/docs" && pathName === "/docs");
 
                     return (
-                      <li key={item.href} className="last:odd:col-span-2">
+                      <li
+                        key={item.href}
+                        className="drawer-stagger last:odd:col-span-2"
+                        style={{ "--i": index + 1 } as CSSProperties}
+                      >
                         <Link
                           href={item.href}
                           prefetch={false}
@@ -653,13 +698,27 @@ const Sidebar = memo(function Sidebar({
               </nav>
 
               {/* Filter & Categorized Documentation Tree */}
-              {renderFilterToolbar()}
-              <nav aria-label="Mobile documentation" className="min-w-0">
+              <div
+                className="drawer-stagger"
+                style={{ "--i": siteConfig.mainNav.length + 1 } as CSSProperties}
+              >
+                {renderFilterToolbar()}
+              </div>
+              <nav
+                aria-label="Mobile documentation"
+                className="drawer-stagger min-w-0"
+                style={{ "--i": siteConfig.mainNav.length + 2 } as CSSProperties}
+              >
                 {renderSectionList()}
               </nav>
             </div>
 
-            {renderSidebarFooter()}
+            <div
+              className="drawer-stagger"
+              style={{ "--i": siteConfig.mainNav.length + 3 } as CSSProperties}
+            >
+              {renderSidebarFooter()}
+            </div>
           </aside>
         </div>
       )}
