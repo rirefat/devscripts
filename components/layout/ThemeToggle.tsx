@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type MouseEvent } from "react";
 
 const STORAGE_KEY = "color-scheme";
+const REVEAL_DURATION_MS = 750;
+const REVEAL_EASING = "cubic-bezier(0.65, 0, 0.35, 1)";
 type ColorScheme = "light" | "dark";
 
 interface ViewTransitionLike {
@@ -53,7 +55,8 @@ export default function ThemeToggle() {
     return () => window.removeEventListener("storage", handleStorage);
   }, []);
 
-  const handleToggle = () => {
+  const handleToggle = (event: MouseEvent<HTMLButtonElement>) => {
+    const button = event.currentTarget;
     const systemScheme = getSystemScheme();
     const meta = document.querySelector<HTMLMetaElement>(
       'meta[name="color-scheme"]'
@@ -104,15 +107,68 @@ export default function ThemeToggle() {
 
     const root = document.documentElement;
     const seq = ++transitionSeqRef.current;
-    root.dataset.themeTransition = "dissolve";
+
+    // The new theme expands as a circle from the toggle's center
+    // (works for keyboard activation too, since we don't rely on pointer coords).
+    const rect = button.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    root.dataset.themeTransition = "reveal";
+    button.dataset.pulse = "false";
+    // Force reflow so the pulse animation restarts on rapid toggles
+    void button.offsetWidth;
+    button.dataset.pulse = "true";
 
     const transition = doc.startViewTransition(() => {
       commitThemeChange();
     });
 
+    transition.ready
+      .then(() => {
+        root.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: REVEAL_DURATION_MS,
+            easing: REVEAL_EASING,
+            fill: "both",
+            pseudoElement: "::view-transition-new(root)",
+          }
+        );
+
+        // The outgoing theme sinks into night or washes out into daylight
+        root.animate(
+          {
+            filter: [
+              "brightness(1)",
+              targetScheme === "dark" ? "brightness(0.55)" : "brightness(1.2)",
+            ],
+          },
+          {
+            duration: REVEAL_DURATION_MS,
+            easing: REVEAL_EASING,
+            fill: "both",
+            pseudoElement: "::view-transition-old(root)",
+          }
+        );
+      })
+      .catch(() => {
+        // Transition was skipped (e.g. tab hidden); the theme is already applied.
+      });
+
     transition.finished.finally(() => {
       if (transitionSeqRef.current === seq) {
         delete root.dataset.themeTransition;
+        button.dataset.pulse = "false";
       }
     });
   };

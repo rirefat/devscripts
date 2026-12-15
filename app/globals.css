@@ -108,31 +108,72 @@ dialog::backdrop {
   overscroll-behavior: contain;
 }
 
-/* Calm, ultra-smooth full-page theme cross-dissolve */
-@keyframes theme-dissolve-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
+/* Circular "ripple" theme reveal (driven from ThemeToggle via Web Animations) */
 
-/* Prevent child CSS transitions from polluting the View Transition "new" snapshot */
-html[data-theme-transition="dissolve"] *,
-html[data-theme-transition="dissolve"] *::before,
-html[data-theme-transition="dissolve"] *::after {
+/* Freeze CSS transitions so the live "new" snapshot shows final colors instantly */
+html[data-theme-transition="reveal"] *,
+html[data-theme-transition="reveal"] *::before,
+html[data-theme-transition="reveal"] *::after {
   transition: none !important;
 }
 
-::view-transition-old(root) {
+/* …except the sun/moon icons, which keep their rotate-and-swap inside the ripple */
+html[data-theme-transition="reveal"] .theme-icon-sun,
+html[data-theme-transition="reveal"] .theme-icon-moon {
+  transition:
+    rotate 500ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    scale 500ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 300ms ease !important;
+}
+
+html[data-theme-transition="reveal"]::view-transition-old(root),
+html[data-theme-transition="reveal"]::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
 
-::view-transition-new(root) {
-  animation: theme-dissolve-in 700ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
-  mix-blend-mode: normal;
+/* New theme paints on top of the old one */
+html[data-theme-transition="reveal"]::view-transition-old(root) {
+  z-index: 1;
+}
+
+html[data-theme-transition="reveal"]::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* Emerald pulse ring radiating from the toggle as the ripple starts */
+.theme-toggle-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.theme-toggle-btn[data-pulse="true"]::after {
+  animation: theme-toggle-pulse 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes theme-toggle-pulse {
+  0% {
+    opacity: 1;
+    box-shadow:
+      0 0 0 0 rgb(16 185 129 / 0.55),
+      0 0 0 0 rgb(52 211 153 / 0.35);
+  }
+  100% {
+    opacity: 0;
+    box-shadow:
+      0 0 0 10px rgb(16 185 129 / 0),
+      0 0 0 22px rgb(52 211 153 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle-btn[data-pulse="true"]::after {
+    animation: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
